@@ -20,7 +20,7 @@ SwiftNativeBrightness is a free, open-source macOS menu bar app for managing bui
 
 It is an independently maintained fork of [MonitorControl](https://github.com/MonitorControl/MonitorControl), with system appearance controls adapted from [Crisp](https://github.com/didriksg/Crisp). This also continues the idea behind my older [NativeDisplayBrightness](https://github.com/Anywhere-Music-Player/NativeDisplayBrightness) app.
 
-**Version 26.10.3 (build 4).** Includes a fix for memory growth caused by repeated Settings updates and removes unused dependencies. Published builds are available on this repository's [Releases page](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases). MonitorControl downloads and the `monitorcontrol` Homebrew cask install the upstream app.
+**Version 26.10.4 (build 5).** Repairs DDC volume recovery, rejects stale Night Shift status updates and adds a small local diagnostic log. Includes the earlier Settings memory fix and dependency cleanup. Published builds are available on this repository's [Releases page](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases). MonitorControl downloads and the `monitorcontrol` Homebrew cask install the upstream app.
 
 <p align="center">
   <img src=".github/screenshot.png" width="300" alt="SwiftNativeBrightness menu with display brightness sliders, system appearance controls and Night Shift temperature">
@@ -82,15 +82,19 @@ For additional features, more advanced brightness control with XDR/HDR brightnes
 <img src=".github/settings-general.png" width="940" alt="SwiftNativeBrightness settings with sidebar navigation and grouped General controls"/>
 </div>
 
-Use the sidebar to switch between General, Appearance, Keyboard, Displays and About.
+Use the sidebar to switch between General, Appearance, Keyboard, Displays, Diagnostics and About.
 General includes launch at login, updates and brightness behavior. Appearance controls
 which sliders, display information and system controls appear in the menu. Keyboard
 and Displays retain the existing shortcuts and per-display options, including advanced
 DDC settings.
 
+Diagnostics keeps the latest 200 events locally, including DDC reads and writes, volume requests and Night Shift state changes. Copy Log and Clear Log help investigate intermittent issues without collecting an unbounded history.
+
+The intermittent Night Shift temperature slider freeze remains under investigation. This release fixes stale On/Off responses and uses a native slider, but does not establish that the reported freeze after morning system changes and switching Dark Mode is resolved.
+
 ### macOS compatibility
 
-SwiftNativeBrightness requires macOS 14 or later. Version 26.10.3 uses build 4. For older macOS versions, see [upstream MonitorControl releases](https://github.com/MonitorControl/MonitorControl/releases).
+SwiftNativeBrightness requires macOS 14 or later. Version 26.10.4 uses build 5. For older macOS versions, see [upstream MonitorControl releases](https://github.com/MonitorControl/MonitorControl/releases).
 
 Native macOS OSD behavior depends on the OS version. On Tahoe, the OSD percentage may not show or update.
 
@@ -126,6 +130,7 @@ Select the **SwiftNativeBrightness** scheme and your signing team, then build or
 ### Checks
 
 ```sh
+./Tests/test-ddc.sh
 ./Tests/test-night-shift.sh
 ./Tests/test-settings.sh
 ./Tests/test-settings-window.sh
