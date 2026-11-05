@@ -1,0 +1,420 @@
+{
+  "organization": "",
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+      "cs",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "hu",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt-BR",
+      "pt-PT",
+      "ru",
+      "sk",
+      "tr",
+      "zh-Hans",
+      "zh-Hant-TW",
+    ],
+  },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/rnine/SimplyCoreAudio",
+      "version": {
+        "revision": "75970285e2470f12a569cdff68ef5a75498a4646",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/MonitorControl/MediaKeyTap",
+      "version": {
+        "branch": "master",
+      },
+    },
+  ],
+  "files": [
+    {
+      "kind": "group",
+      "name": "Misc",
+      "children": [
+        { "path": ".github" },
+        { "path": ".gitignore", "encoding": "utf8" },
+        { "path": ".swiftlint.yml", "encoding": "utf8" },
+        { "path": ".swift-version", "encoding": "utf8" },
+        { "path": ".swiftformat", "encoding": "utf8" },
+        { "path": ".bartycrouch.toml", "encoding": "utf8" },
+        { "path": "License.txt", "encoding": "utf8", "target-membership": [ "SwiftNativeBrightness/resources" ] },
+        { "path": "README.md", "encoding": "utf8" },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "/System/Library/PrivateFrameworks/OSD.framework", "target-membership": [ "SwiftNativeBrightness/frameworks" ] },
+        { "path": "/System/Library/Frameworks/CoreDisplay.framework", "target-membership": [ "SwiftNativeBrightness/frameworks" ] },
+        { "path": "/System/Library/PrivateFrameworks/DisplayServices.framework", "target-membership": [ "SwiftNativeBrightness/frameworks" ] },
+      ],
+    }, {
+      "kind": "group",
+      "path": "SwiftNativeBrightness",
+      "children": [
+        { "path": "SwiftNativeBrightnessDebug.entitlements" },
+        { "path": "Info.plist", "encoding": "utf8" },
+        { "path": "Assets.xcassets", "target-membership": [ "SwiftNativeBrightness/resources" ] },
+        { "path": "main.swift", "encoding": "utf8", "line-ending": "line-feed", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+        {
+          "kind": "group",
+          "path": "Model",
+          "children": [
+            { "path": "Display.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "AppleDisplay.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "OtherDisplay.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Support",
+          "children": [
+            { "path": "Bridging-Header.h", "encoding": "utf8" },
+            { "path": "AppDelegate.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "MenuHandler.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "SliderHandler.swift", "encoding": "utf8", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "DisplayManager.swift", "encoding": "utf8", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "MediaKeyTapManager.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "KeyboardShortcuts.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "KeyboardShortcutsManager.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "Arm64DDC.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "DiagnosticLog.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "DDCCommunication.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "IntelDDC.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "OSDUtils.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "NightShiftTemperatureClient.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "NightShiftTemperatureController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "CoreBrightnessService.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "ScreenEffectsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "SystemControlsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Enums",
+          "children": [
+            { "path": "Command.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "PrefKey.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Extensions",
+          "children": [
+            { "path": "NSScreen+Extension.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "KeyboardShortcuts+Extension.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "NSNotification+Extension.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "UI",
+          "children": [
+            {
+              "kind": "variant-group",
+              "name": "Localizable.strings",
+              "target-membership": [
+                "SwiftNativeBrightness/resources",
+              ],
+              "children": [
+                {
+                  "path": "en.lproj/Localizable.strings",
+                }, {
+                  "path": "hu.lproj/Localizable.strings",
+                }, {
+                  "path": "de.lproj/Localizable.strings",
+                }, {
+                  "path": "fr.lproj/Localizable.strings",
+                }, {
+                  "path": "it.lproj/Localizable.strings",
+                }, {
+                  "path": "ko.lproj/Localizable.strings",
+                }, {
+                  "path": "nl.lproj/Localizable.strings",
+                }, {
+                  "path": "tr.lproj/Localizable.strings",
+                }, {
+                  "path": "zh-Hans.lproj/Localizable.strings",
+                }, {
+                  "path": "zh-Hant-TW.lproj/Localizable.strings",
+                }, {
+                  "path": "es.lproj/Localizable.strings",
+                }, {
+                  "path": "pt-BR.lproj/Localizable.strings",
+                }, {
+                  "path": "cs.lproj/Localizable.strings",
+                }, {
+                  "path": "pl.lproj/Localizable.strings",
+                }, {
+                  "path": "ru.lproj/Localizable.strings",
+                }, {
+                  "path": "ja.lproj/Localizable.strings",
+                }, {
+                  "path": "pt-PT.lproj/Localizable.strings",
+                }, {
+                  "path": "hi.lproj/Localizable.strings",
+                }, {
+                  "path": "sk.lproj/Localizable.strings",
+                },
+              ],
+            }, {
+              "kind": "variant-group",
+              "name": "Main.storyboard",
+              "target-membership": [
+                "SwiftNativeBrightness/resources",
+              ],
+              "children": [
+                {
+                  "path": "Base.lproj/Main.storyboard",
+                }, {
+                  "path": "en.lproj/Main.strings",
+                }, {
+                  "path": "hu.lproj/Main.strings",
+                }, {
+                  "path": "de.lproj/Main.strings",
+                }, {
+                  "path": "fr.lproj/Main.strings",
+                }, {
+                  "path": "it.lproj/Main.strings",
+                }, {
+                  "path": "ko.lproj/Main.strings",
+                }, {
+                  "path": "nl.lproj/Main.strings",
+                }, {
+                  "path": "tr.lproj/Main.strings",
+                }, {
+                  "path": "zh-Hans.lproj/Main.strings",
+                }, {
+                  "path": "zh-Hant-TW.lproj/Main.strings",
+                }, {
+                  "path": "es.lproj/Main.strings",
+                }, {
+                  "path": "pt-BR.lproj/Main.strings",
+                }, {
+                  "path": "cs.lproj/Main.strings",
+                }, {
+                  "path": "pl.lproj/Main.strings",
+                }, {
+                  "path": "ru.lproj/Main.strings",
+                }, {
+                  "path": "ja.lproj/Main.strings",
+                }, {
+                  "path": "pt-PT.lproj/Main.strings",
+                }, {
+                  "path": "hi.lproj/Main.strings",
+                }, {
+                  "path": "sk.lproj/Main.strings",
+                },
+              ],
+            },
+            { "path": "Crisp-LICENSE.txt", "target-membership": [ "SwiftNativeBrightness/resources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "View Controllers",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Onboarding",
+              "children": [
+                { "path": "OnboardingViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Preferences",
+              "children": [
+                { "path": "KeyboardPrefsViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "DisplaysPrefsViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "DisplaysPrefsCellView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "AboutPrefsViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "SettingsPreferences.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "SettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "DiagnosticsSettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "ModernSettingsWindowController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "SettingsSplitViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+              ],
+            },
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/SwiftNativeBrightness.app", "id": "56754EAB1D9A4016007BCDC5", "type": "wrapper.application", "index": false },
+      ],
+    },
+  ],
+  "targets": [
+    {
+      "name": "SwiftNativeBrightness",
+      "id": "56754EAA1D9A4016007BCDC5",
+      "product": "Products/SwiftNativeBrightness.app",
+      "product-type": "application",
+      "last-swift-migration": "10.2",
+      "legacy-provisioning-style": "automatic",
+      "build-phases": [
+        {
+          "kind": "script",
+          "name": "[Format] Run SwiftFormat",
+          "log-environment-variables": true,
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": [
+            "export PATH=\"$PATH:/opt/homebrew/bin\"",
+            "if which swiftformat >/dev/null; then",
+            "  swiftformat .",
+            "else",
+            "  echo \"warning: SwiftFormat not installed, download from https://github.com/nicklockwood/SwiftFormat\" >&2",
+            "fi",
+            "",
+          ],
+        }, {
+          "kind": "script",
+          "name": "[Lint] Run SwiftLint",
+          "log-environment-variables": true,
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": [
+            "export PATH=\"$PATH:/opt/homebrew/bin\"",
+            "if which swiftlint >/dev/null; then",
+            "  swiftlint",
+            "else",
+            "  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\" >&2",
+            "fi",
+            "",
+          ],
+        },
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "MediaKeyTap",
+          "product-name": "MediaKeyTap",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "SimplyCoreAudio",
+          "product-name": "SimplyCoreAudio",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ARCHS[config=Release]": "$(ARCHS_STANDARD)",
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "CODE_SIGN_ENTITLEMENTS": "SwiftNativeBrightness/SwiftNativeBrightnessDebug.entitlements",
+        "CODE_SIGN_IDENTITY": "-",
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development",
+        "CODE_SIGN_STYLE": "Automatic",
+        "COMBINE_HIDPI_IMAGES": "YES",
+        "CURRENT_PROJECT_VERSION": "5",
+        "DEAD_CODE_STRIPPING": "YES",
+        "DEVELOPMENT_TEAM": "L3UA46DS39",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "FRAMEWORK_SEARCH_PATHS": [
+          "$(PROJECT_DIR)/**",
+          "/System/Library/PrivateFrameworks/**",
+        ],
+        "INFOPLIST_FILE": "SwiftNativeBrightness/Info.plist",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "MACOSX_DEPLOYMENT_TARGET": "14.0",
+        "MARKETING_VERSION": "26.10.4",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.anywheremusicplayer.SwiftNativeBrightness",
+        "PRODUCT_MODULE_NAME": "SwiftNativeBrightness",
+        "PRODUCT_NAME": "SwiftNativeBrightness",
+        "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SWIFT_OBJC_BRIDGING_HEADER": "SwiftNativeBrightness/Support/Bridging-Header.h",
+        "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+        "SWIFT_OPTIMIZATION_LEVEL[config=Release]": "-O",
+        "SWIFT_VERSION": "5.5",
+        "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+          "$(inherited)",
+          "$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
+        ],
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED": "YES",
+    "CLANG_ANALYZER_NONNULL": "YES",
+    "CLANG_CXX_LANGUAGE_STANDARD": "gnu++0x",
+    "CLANG_CXX_LIBRARY": "libc++",
+    "CLANG_ENABLE_MODULES": "YES",
+    "CLANG_ENABLE_OBJC_ARC": "YES",
+    "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+    "CLANG_WARN_BOOL_CONVERSION": "YES",
+    "CLANG_WARN_COMMA": "YES",
+    "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+    "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+    "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+    "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+    "CLANG_WARN_EMPTY_BODY": "YES",
+    "CLANG_WARN_ENUM_CONVERSION": "YES",
+    "CLANG_WARN_INFINITE_RECURSION": "YES",
+    "CLANG_WARN_INT_CONVERSION": "YES",
+    "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+    "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+    "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+    "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+    "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+    "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+    "CLANG_WARN_SUSPICIOUS_MOVES": "YES",
+    "CLANG_WARN_UNREACHABLE_CODE": "YES",
+    "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+    "CODE_SIGN_IDENTITY": "-",
+    "COPY_PHASE_STRIP": "NO",
+    "DEAD_CODE_STRIPPING": "YES",
+    "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
+    "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
+    "ENABLE_NS_ASSERTIONS[config=Release]": "NO",
+    "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+    "ENABLE_TESTABILITY[config=Debug]": "YES",
+    "FRAMEWORK_SEARCH_PATHS": "$(PROJECT_DIR)/**",
+    "GCC_C_LANGUAGE_STANDARD": "gnu99",
+    "GCC_DYNAMIC_NO_PIC[config=Debug]": "NO",
+    "GCC_NO_COMMON_BLOCKS": "YES",
+    "GCC_OPTIMIZATION_LEVEL[config=Debug]": "0",
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Debug]": [
+      "DEBUG=1",
+      "$(inherited)",
+    ],
+    "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+    "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+    "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+    "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+    "GCC_WARN_UNUSED_FUNCTION": "YES",
+    "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "MACOSX_DEPLOYMENT_TARGET": "10.15",
+    "MTL_ENABLE_DEBUG_INFO[config=Debug]": "YES",
+    "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",
+    "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
+    "SDKROOT": "macosx",
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG",
+    "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Release]": "-O",
+  },
+  "last-upgrade": "16.1",
+  "last-swift-update": "9.2",
+}
