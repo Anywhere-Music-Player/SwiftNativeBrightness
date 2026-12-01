@@ -1,6 +1,6 @@
 name: Question
 description: I have a question related to this project
-labels: ["Question"]
+labels: ["question"]
 assignees: []
 body:
   - type: checkboxes

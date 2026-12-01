@@ -1,6 +1,6 @@
 name: Bug report
 description: Create a report to help us improve
-labels: ["Bug"]
+labels: ["bug"]
 assignees: []
 body:
   - type: checkboxes
@@ -10,8 +10,6 @@ body:
       description: This is to help us minimize the amount of duplicate issues, which allows us more time for actual development.
       options:
         - label: Searched for existing issues
-          required: true
-        - label: Looked through [the wiki](https://github.com/MonitorControl/MonitorControl/wiki)
           required: true
         - label: Updated SwiftNativeBrightness to the latest version (if applicable)
           required: true
@@ -59,15 +57,15 @@ body:
       label: Environment Information (please complete the following information)
       description: |
         examples:
-            - **macOS version**: 11.4 Big Sur
+            - **macOS version**: 14.7 Sonoma
             - **Mac model**: MacBook Pro (16-inch, 2019)
-            - **SwiftNativeBrightness version**: v2.1.0
+            - **SwiftNativeBrightness version**: 26.10.4
             - **Monitor(s)**: LG 38GN950, LG 27UN83A
-            - **Apple Silicon/M1 (yes or no)**: no
+            - **Chip**: Intel Core i9
       value: |
         - macOS version:
         - Mac model:
         - SwiftNativeBrightness version:
         - Monitor(s):
-        - Apple Silicon/M1 (yes or no): no
+        - Chip:
       render: markdown

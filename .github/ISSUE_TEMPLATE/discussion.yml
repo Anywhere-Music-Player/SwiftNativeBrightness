@@ -1,6 +1,5 @@
 name: Discussion
 description: I want to discuss something that is related to this project
-labels: ["Other"]
 assignees: []
 body:
   - type: checkboxes
@@ -17,4 +16,4 @@ body:
       required: true
     attributes:
       label: Discussion
-      description: Feel free to type anything you want to discuss related to the project. Do note that we have a seperate template for questions.
+      description: Feel free to type anything you want to discuss related to the project. Do note that we have a separate template for questions.
