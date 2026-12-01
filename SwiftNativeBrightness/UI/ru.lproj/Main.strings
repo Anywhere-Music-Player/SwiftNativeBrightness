@@ -1,4 +1,4 @@
-/* Class = "NSTextFieldCell"; title = "MonitorControl"; ObjectID = "1PJ-14-Bvn"; */
+/* Class = "NSTextFieldCell"; title = "SwiftNativeBrightness"; ObjectID = "1PJ-14-Bvn"; */
 "1PJ-14-Bvn.title" = "SwiftNativeBrightness";
 
 /* Class = "NSMenuItem"; title = "Standard keyboard volume and mute keys"; ObjectID = "1sy-Kd-WL5"; */
@@ -16,13 +16,13 @@
 /* Class = "NSTextFieldCell"; title = "Using window focus might not work properly with full screen apps."; ObjectID = "4dX-o1-xAc"; */
 "4dX-o1-xAc.title" = "Использование фокуса окна может работать некорректно с приложениями в полноэкранном режиме.";
 
-/* Class = "NSTextFieldCell"; title = "Welcome to MonitorControl"; ObjectID = "5J0-BD-top"; */
+/* Class = "NSTextFieldCell"; title = "Welcome to SwiftNativeBrightness"; ObjectID = "5J0-BD-top"; */
 "5J0-BD-top.title" = "Добро пожаловать в SwiftNativeBrightness";
 
 /* Class = "NSButtonCell"; title = "Use fine OSD scale for brightness and contrast"; ObjectID = "8Q8-57-xnT"; */
 "8Q8-57-xnT.title" = "Использовать точную экранную шкалу для яркости и контрастности";
 
-/* Class = "NSButtonCell"; title = "Start using MonitorControl"; ObjectID = "8WE-da-OZC"; */
+/* Class = "NSButtonCell"; title = "Start using SwiftNativeBrightness"; ObjectID = "8WE-da-OZC"; */
 "8WE-da-OZC.title" = "Начать использовать SwiftNativeBrightness";
 
 /* Class = "NSButtonCell"; title = "Special thanks to our contributors!"; ObjectID = "95V-M4-2l5"; */
@@ -121,10 +121,10 @@
 /* Class = "NSButtonCell"; title = "Check for updates"; ObjectID = "jVH-oc-rUi"; */
 "jVH-oc-rUi.title" = "Проверить наличие обновлений";
 
-/* Class = "NSButtonCell"; title = "Start MonitorControl at Login"; ObjectID = "JWJ-OY-VtE"; */
+/* Class = "NSButtonCell"; title = "Start SwiftNativeBrightness at Login"; ObjectID = "JWJ-OY-VtE"; */
 "JWJ-OY-VtE.title" = "Запуск SwiftNativeBrightness при входе в систему";
 
-/* Class = "NSTextFieldCell"; title = "MonitorControl needs access to \"accessibility\" to use macOS native keys to control your display.\nYou can enable it by adding MonitorControl in System Settings > Security and Privacy > Accessibility."; ObjectID = "kBJ-Zf-1k2"; */
+/* Class = "NSTextFieldCell"; title = "SwiftNativeBrightness needs access to \"accessibility\" to use macOS native keys to control your display.\nYou can enable it by adding SwiftNativeBrightness in System Settings > Security and Privacy > Accessibility."; ObjectID = "kBJ-Zf-1k2"; */
 "kBJ-Zf-1k2.title" = "SwiftNativeBrightness нуждается в доступе к \"Универсальному доступу\", чтобы использовать нативные клавиши macOS для управления вашим дисплеем.\nВы можете включить это, добавив SwiftNativeBrightness в Системные настройки > Конфиденциальность и безопасность > Универсальный доступ.";
 
 /* Class = "NSTextFieldCell"; title = "Screen to control:"; ObjectID = "Kfj-WK-aSL"; */
@@ -154,7 +154,7 @@
 /* Class = "NSButtonCell"; title = "Avoid gamma table manipulation"; ObjectID = "na6-mS-MPi"; */
 "na6-mS-MPi.title" = "Избегать манипуляций с гамма-таблицей";
 
-/* Class = "NSTextFieldCell"; title = "Ensure MonitorControl is always running when you need it by launching the app at startup."; ObjectID = "nk6-Gh-Mfs"; */
+/* Class = "NSTextFieldCell"; title = "Ensure SwiftNativeBrightness is always running when you need it by launching the app at startup."; ObjectID = "nk6-Gh-Mfs"; */
 "nk6-Gh-Mfs.title" = "Убедитесь, что SwiftNativeBrightness всегда запускается при необходимости, запустив приложение при запуске системы.";
 
 /* Class = "NSTextFieldCell"; title = "Brightness up"; ObjectID = "nty-g6-Sde"; */

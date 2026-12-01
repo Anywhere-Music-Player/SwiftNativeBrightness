@@ -413,7 +413,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       self.safeMode = true
       let alert = NSAlert()
       alert.messageText = NSLocalizedString("Safe Mode Activated", comment: "Shown in the alert dialog")
-      alert.informativeText = NSLocalizedString("Shift was pressed during launch. MonitorControl started in safe mode. Default settings are reloaded, DDC read is blocked.", comment: "Shown in the alert dialog")
+      alert.informativeText = NSLocalizedString("Shift was pressed during launch. SwiftNativeBrightness started in safe mode. Default settings are reloaded, DDC read is blocked.", comment: "Shown in the alert dialog")
       alert.runModal()
     }
   }

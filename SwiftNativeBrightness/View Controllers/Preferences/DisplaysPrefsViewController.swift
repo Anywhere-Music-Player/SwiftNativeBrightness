@@ -119,7 +119,7 @@ class DisplaysPrefsViewController: NSViewController, NSTableViewDataSource, NSTa
         displayImage = "display"
       }
       controlMethod = NSLocalizedString("Hardware (Apple)", comment: "Shown in the Display Settings")
-      controlStatus = NSLocalizedString("This display supports native Apple brightness protocol. This allows macOS to control this display without MonitorControl as well.", comment: "Shown in the Display Settings")
+      controlStatus = NSLocalizedString("This display supports native Apple brightness protocol. This allows macOS to control this display without SwiftNativeBrightness as well.", comment: "Shown in the Display Settings")
     }
     return DisplayInfo(displayType: displayType, displayImage: displayImage, controlMethod: controlMethod, controlStatus: controlStatus)
   }
