@@ -1,6 +1,6 @@
 # SwiftNativeBrightness
 
-Control the brightness of built-in and external displays from your Mac keyboard or menu bar. Each display has its own slider. The same menu can adjust a compatible monitor's volume and contrast, switch between light and dark appearance, and change Night Shift warmth.
+Control display brightness from your Mac keyboard or menu bar, and set a maximum volume for each audio output. Each display has its own brightness slider. The menu can also adjust a compatible monitor's volume and contrast, switch between light and dark appearance, and change Night Shift warmth.
 
 **[Download for macOS 14 or later](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases/latest)** · [Release notes](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases) · [Report an issue](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/issues/new/choose)
 
@@ -16,9 +16,21 @@ Control the brightness of built-in and external displays from your Mac keyboard 
 
 In **Settings**, you can assign shortcuts, sync brightness across displays, show percentages and resolutions, or enable launch at login. **Check for updates** opens this project's Releases page. To install an update, quit the app and replace it in Applications.
 
-<img src=".github/settings-general.png" width="840" alt="Settings window with a sidebar and general preferences">
+<details>
+  <summary>General settings (shown under the app's previous name)</summary>
+  <img src=".github/settings-general.png" width="840" alt="Settings window with a sidebar and general preferences">
+</details>
 
-*The screenshots show the interface before the app was renamed.*
+## Set a volume limit for each output
+
+In **Settings → Keyboard**, turn on **Limit volume by output**. Choose **Add Output…**, select a device with adjustable macOS volume, and drag its slider to the maximum you want. For example, a USB DAC can have a 91% limit and headphones a 65% limit. SwiftNativeBrightness remembers both and applies the matching limit when you switch outputs or reconnect a device.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/settings-volume-limits-dark.png">
+  <img src=".github/settings-volume-limits.png" width="740" alt="Volume settings with D10s selected at 91% and headphones capped at 65%">
+</picture>
+
+With Accessibility access, holding the system volume-up key stops at the selected output's limit. Moving the volume slider above the limit in Control Center brings it back down while SwiftNativeBrightness is running. Use the minus button beside an output to remove its limit.
 
 ## Supported displays
 

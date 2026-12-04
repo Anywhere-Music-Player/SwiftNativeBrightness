@@ -9,6 +9,7 @@ import os.log
 class MediaKeyTapManager: MediaKeyTapDelegate {
   var mediaKeyTap: MediaKeyTap?
   var keyRepeatTimers: [MediaKey: Timer] = [:]
+  private var increasesSystemVolume = false
 
   func handle(mediaKey: MediaKey, event: KeyEvent?, modifiers: NSEvent.ModifierFlags?) {
     let isPressed = event?.keyPressed ?? true
@@ -20,10 +21,17 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
     if isPressed, isCommand, !isControl, mediaKey == .brightnessDown, DisplayManager.engageMirror() {
       return
     }
-    guard app.sleepID == 0, app.reconfigureID == 0 else {
+    let isLimitedVolumeKey = mediaKey == .volumeUp && self.increasesSystemVolume
+    guard app.sleepID == 0, app.reconfigureID == 0 || isLimitedVolumeKey else {
       return
     }
     if isPressed, self.handleOpenPrefPane(mediaKey: mediaKey, event: event, modifiers: modifiers) {
+      return
+    }
+    if isLimitedVolumeKey {
+      if isPressed, let value = app.volumeLimiter.increaseVolume(fine: isOption && isShift) {
+        OSDUtils.showOsd(displayID: CGMainDisplayID(), command: .audioSpeakerVolume, value: value)
+      }
       return
     }
     var isSmallIncrement = isOption && isShift
@@ -177,6 +185,9 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
         keys.removeAll { keysToDelete.contains($0) }
       }
     }
+    // Preserve explicit DDC routing. Only take over volume-up when macOS owns the keys.
+    self.increasesSystemVolume = !keys.contains(.volumeUp) && app.volumeLimiter.limitsCurrentOutput && app.sleepID == 0
+    if self.increasesSystemVolume { keys.append(.volumeUp) }
     self.mediaKeyTap?.stop()
     // returning an empty array listens for all mediakeys in MediaKeyTap
     if keys.count > 0 {

@@ -1,6 +1,7 @@
 //  Copyright © MonitorControl. @JoniVR, @theOneyouseek, @waydabber and others
 
 import Cocoa
+import SwiftUI
 
 class KeyboardPrefsViewController: NSViewController {
   @IBOutlet var customBrightnessUp: NSView!
@@ -138,6 +139,12 @@ class KeyboardPrefsViewController: NSViewController {
       ])
     }
 
+    let limiterView = NSHostingView(rootView: VolumeLimiterSettingsView(limiter: app.volumeLimiter))
+    let label = NSTextField(labelWithString: NSLocalizedString("Output volume limit", comment: "Keyboard settings"))
+    if let row = self.rowCustomAudioShortcuts.gridView?.addRow(with: [label, limiterView]) {
+      row.cell(at: 0).xPlacement = .trailing
+      row.cell(at: 0).yPlacement = .top
+    }
     self.populateSettings()
   }
 

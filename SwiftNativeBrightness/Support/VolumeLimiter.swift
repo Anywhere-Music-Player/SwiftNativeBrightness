@@ -1,0 +1,163 @@
+import Combine
+import Foundation
+
+/// A volume control for one connected output. The UID survives reconnects.
+struct VolumeOutput: Identifiable {
+  let id: String
+  let name: String
+  let read: () -> Float?
+  let write: (Float) -> Bool
+  let unmute: () -> Void
+  let observe: (@escaping () -> Void) -> AnyCancellable
+}
+
+struct OutputVolumeLimit: Identifiable, Codable, Equatable {
+  let id: String
+  let name: String
+  var percent: Int
+}
+
+final class VolumeLimiter: ObservableObject {
+  @Published private(set) var enabled = false
+  @Published private(set) var limits: [OutputVolumeLimit] = []
+  @Published private(set) var outputs: [VolumeOutput] = []
+  @Published private(set) var currentID: String?
+
+  private let defaults: UserDefaults
+  private let defaultOutputID: () -> String?
+  private var currentOutput: VolumeOutput?
+  private var volumeObserver: AnyCancellable?
+  private var observedID: String?
+  private var verification: DispatchWorkItem?
+  private var hardwareCap: Float?
+  var keyboardRoutingChanged: (() -> Void)?
+
+  init(defaults: UserDefaults, defaultOutputID: @escaping () -> String?) {
+    self.defaults = defaults
+    self.defaultOutputID = defaultOutputID
+    self.reloadSettings()
+  }
+
+  func reloadSettings() {
+    self.enabled = self.defaults.bool(forKey: PrefKey.volumeLimiterEnabled.rawValue)
+    self.limits = self.defaults.data(forKey: PrefKey.outputVolumeLimits.rawValue)
+      .flatMap { try? JSONDecoder().decode([OutputVolumeLimit].self, from: $0) } ?? []
+    self.updateMonitoring()
+  }
+
+  func setEnabled(_ enabled: Bool) {
+    self.enabled = enabled
+    self.defaults.set(enabled, forKey: PrefKey.volumeLimiterEnabled.rawValue)
+    self.updateMonitoring()
+  }
+
+  func setLimit(for id: String, percent: Int) {
+    let percent = min(100, max(0, percent))
+    if let index = self.limits.firstIndex(where: { $0.id == id }) {
+      guard self.limits[index].percent != percent else { return }
+      self.limits[index].percent = percent
+    } else if let output = self.outputs.first(where: { $0.id == id }) {
+      self.limits.append(OutputVolumeLimit(id: id, name: output.name, percent: percent))
+    } else {
+      return
+    }
+    self.saveLimits()
+  }
+
+  func removeLimit(for id: String) {
+    self.limits.removeAll { $0.id == id }
+    self.saveLimits()
+  }
+
+  private func saveLimits() {
+    self.defaults.set(try? JSONEncoder().encode(self.limits), forKey: PrefKey.outputVolumeLimits.rawValue)
+    self.updateMonitoring()
+  }
+
+  func refreshOutputs(_ outputs: [VolumeOutput]) {
+    self.outputs = outputs
+    self.currentID = self.defaultOutputID()
+    self.currentOutput = outputs.first { $0.id == self.currentID }
+    // A reconnected device can keep its UID and get a new Core Audio object.
+    self.updateMonitoring(rebind: true)
+  }
+
+  private var cap: Float? {
+    guard self.enabled, let id = self.currentOutput?.id,
+          let rule = self.limits.first(where: { $0.id == id }), (0 ..< 100).contains(rule.percent)
+    else { return nil }
+    return Float(rule.percent) / 100
+  }
+
+  var limitsCurrentOutput: Bool { self.cap != nil }
+
+  private func updateMonitoring(rebind: Bool = false) {
+    self.verification?.cancel()
+    self.verification = nil
+    self.hardwareCap = nil
+    let id = self.limitsCurrentOutput ? self.currentOutput?.id : nil
+    let routeChanged = self.observedID != id
+    if rebind || routeChanged {
+      self.volumeObserver = nil
+      self.observedID = id
+      if id != nil {
+        self.volumeObserver = self.currentOutput?.observe { [weak self] in self?.enforce() }
+      }
+    }
+    self.enforce()
+    if routeChanged, !rebind { self.keyboardRoutingChanged?() }
+  }
+
+  private func activeControl() -> (VolumeOutput, Float)? {
+    guard let cap = self.cap, let output = self.currentOutput,
+          output.id == self.defaultOutputID() else { return nil }
+    return (output, cap)
+  }
+
+  private func enforce() {
+    guard let (output, cap) = self.activeControl(), let current = output.read() else { return }
+    guard current > cap + 0.0001 else {
+      self.verification?.cancel()
+      self.verification = nil
+      return
+    }
+    guard self.verification == nil else { return }
+    _ = self.writeCeiling(on: output, cap: cap)
+  }
+
+  // Some DACs round a request up to a hardware step. Allow time for the write
+  // to settle, then lower the target if the device still reports an overshoot.
+  private func writeCeiling(on output: VolumeOutput, cap: Float) -> Bool {
+    let target = self.hardwareCap ?? cap
+    guard output.write(target) else { return false }
+    if let actual = output.read(), actual <= cap + 0.0001 { return true }
+    let check = DispatchWorkItem { [weak self] in
+      guard let self else { return }
+      self.verification = nil
+      guard let (active, _) = self.activeControl(), active.id == output.id,
+            let actual = active.read(), actual > cap + 0.0001, target > 0 else { return }
+      self.hardwareCap = max(0, target - max(actual - cap, 0.01))
+      _ = self.writeCeiling(on: active, cap: cap)
+    }
+    self.verification = check
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.08, execute: check)
+    return true
+  }
+
+  /// Native volume-down and mute keep their system behavior. Bound each increase before writing it.
+  func increaseVolume(fine: Bool) -> Float? {
+    guard let (output, cap) = self.activeControl(), let current = output.read() else { return nil }
+    let step: Float = fine ? 1 / 64 : 1 / 16
+    let ceiling = self.hardwareCap ?? cap
+    let target = current > cap ? ceiling : max(current, min(ceiling, current + step))
+    if abs(target - current) > 0.0001 {
+      if target == ceiling {
+        if self.verification == nil, !self.writeCeiling(on: output, cap: cap) { return nil }
+      } else if !output.write(target) {
+        return nil
+      }
+    }
+    if target > 0 { output.unmute() }
+    return target
+  }
+}

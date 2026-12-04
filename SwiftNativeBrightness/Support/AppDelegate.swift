@@ -2,6 +2,7 @@
 
 import AVFoundation
 import Cocoa
+import Combine
 import Foundation
 import MediaKeyTap
 import os.log
@@ -18,6 +19,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   var mediaKeyTap = MediaKeyTapManager()
   var keyboardShortcuts = KeyboardShortcutsManager()
   let coreAudio = SimplyCoreAudio()
+  lazy var volumeLimiter = VolumeLimiter(defaults: prefs, defaultOutputID: { [weak self] in
+    self?.coreAudio.defaultOutputDevice?.uid
+  })
+  private var requestedLimiterAccess = false
+  private var outputObserver: AnyCancellable?
   var accessibilityObserver: NSObjectProtocol!
   var statusItemObserver: NSObjectProtocol!
   var statusItemVisibilityChangedByUser = true
@@ -42,6 +48,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     self.setPrefsBuildNumber()
     self.setDefaultPrefs()
+    self.volumeLimiter.reloadSettings()
+    self.volumeLimiter.keyboardRoutingChanged = { [weak self] in
+      self?.updateMediaKeyTap()
+    }
+    self.refreshVolumeOutputs()
     self.setMenu()
     CGDisplayRegisterReconfigurationCallback({ _, _, _ in app.displayReconfigured() }, nil)
     self.configure(firstrun: true)
@@ -209,14 +220,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func checkPermissions(firstAsk: Bool = false) {
-    let permissionsRequired: Bool = [KeyboardVolume.media.rawValue, KeyboardVolume.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardVolume.rawValue)) || [KeyboardBrightness.media.rawValue, KeyboardBrightness.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardBrightness.rawValue))
+    let permissionsRequired: Bool = self.volumeLimiter.limitsCurrentOutput || [KeyboardVolume.media.rawValue, KeyboardVolume.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardVolume.rawValue)) || [KeyboardBrightness.media.rawValue, KeyboardBrightness.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardBrightness.rawValue))
     if !MediaKeyTapManager.readPrivileges(prompt: false), permissionsRequired {
       MediaKeyTapManager.acquirePrivileges(firstAsk: firstAsk)
     }
   }
 
   private func subscribeEventListeners() {
-    NotificationCenter.default.addObserver(self, selector: #selector(self.audioDeviceChanged), name: Notification.Name.defaultOutputDeviceChanged, object: nil) // subscribe Audio output detector (SimplyCoreAudio)
+    self.outputObserver = VolumeOutput.observeOutputChanges { [weak self] in self?.refreshAudioRouting() }
+    var audioNotifications: [Notification.Name] = [.deviceNameDidChange]
+    if self.outputObserver == nil { audioNotifications += [.defaultOutputDeviceChanged, .deviceListChanged] }
+    for name in audioNotifications {
+      NotificationCenter.default.addObserver(self, selector: #selector(self.audioDeviceChanged), name: name, object: nil)
+    }
     DistributedNotificationCenter.default.addObserver(self, selector: #selector(self.displayReconfigured), name: NSNotification.Name(rawValue: kColorSyncDisplayDeviceProfilesNotification.takeRetainedValue() as String), object: nil) // ColorSync change
     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.sleepNotification), name: NSWorkspace.screensDidSleepNotification, object: nil) // sleep and wake listeners
     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.wakeNotification), name: NSWorkspace.screensDidWakeNotification, object: nil)
@@ -233,6 +249,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   @objc private func wakeNotification() {
+    self.refreshVolumeOutputs()
     if self.sleepID != 0 {
       os_log("Waking up from sleep %{public}@", type: .info, String(self.sleepID))
       let dispatchedSleepID = self.sleepID
@@ -327,20 +344,33 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     app.updateStatusItemVisibility(true)
     self.setDefaultPrefs()
+    self.volumeLimiter.reloadSettings()
     self.checkPermissions()
     self.updateMediaKeyTap()
     self.configure(firstrun: true)
   }
 
   @objc func audioDeviceChanged() {
-    if let defaultDevice = self.coreAudio.defaultOutputDevice {
-      os_log("Default output device changed to “%{public}@”.", type: .info, defaultDevice.name)
-      os_log("Can device set its own volume? %{public}@", type: .info, defaultDevice.canSetVirtualMainVolume(scope: .output).description)
+    DispatchQueue.main.async { self.refreshAudioRouting() }
+  }
+
+  private func refreshAudioRouting() {
+    if let device = self.coreAudio.defaultOutputDevice {
+      os_log("Current output device: %{public}@, adjustable volume: %{public}@", type: .info, device.name, device.canSetVirtualMainVolume(scope: .output).description)
     }
+    self.refreshVolumeOutputs()
     self.updateMediaKeyTap()
   }
 
+  private func refreshVolumeOutputs() {
+    self.volumeLimiter.refreshOutputs(self.coreAudio.allOutputDevices.compactMap(VolumeOutput.init(device:)))
+  }
+
   func updateMediaKeyTap() {
+    if self.volumeLimiter.limitsCurrentOutput, !self.requestedLimiterAccess {
+      self.requestedLimiterAccess = true
+      _ = MediaKeyTapManager.readPrivileges(prompt: true)
+    }
     MediaKeyTap.useAlternateBrightnessKeys = !prefs.bool(forKey: PrefKey.disableAltBrightnessKeys.rawValue)
     self.mediaKeyTap.updateMediaKeyTap()
   }

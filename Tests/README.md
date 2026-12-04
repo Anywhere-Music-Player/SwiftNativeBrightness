@@ -1,5 +1,7 @@
 # Night Shift controller tests
 
+Run `./Tests/test-volume-limiter.sh` to check per-output caps, repeated volume-up, external volume changes, reconnects, hardware rounding, and preference restoration using simulated audio outputs.
+
 Run `./Tests/test-ddc.sh` for 15 regression tests covering failed I2C reads after successful requests, retries, stale or malformed replies, volume range recovery, and the bounded persistent diagnostic log. Transport tests inject responses and never change a physical display. The preserved M28U failure had cached volume `1.0` and maximum `0`, while three hardware reads returned current `1`, maximum `100`; the previous transport incorrectly accepted a failed read as `(0, 0)`.
 
 Settings → Diagnostics keeps the most recent 200 events in `~/Library/Logs/SwiftNativeBrightness/diagnostics.log`, including startup reads, volume key requests, raw writes and transport errors. Copy Log and Clear Log operate on this local journal. A successful transport write is not a hardware readback confirmation. Brightness polling is not logged on every tick.

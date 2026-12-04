@@ -21,6 +21,9 @@ enum PrefKey: String {
   /// Keys listened for
   case keyboardVolume
 
+  case volumeLimiterEnabled
+  case outputVolumeLimits
+
   /// Don't listen to F14/F15
   case disableAltBrightnessKeys
 
