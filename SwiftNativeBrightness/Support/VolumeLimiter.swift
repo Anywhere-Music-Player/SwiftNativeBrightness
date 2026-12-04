@@ -7,7 +7,8 @@ struct VolumeOutput: Identifiable {
   let name: String
   let read: () -> Float?
   let write: (Float) -> Bool
-  let unmute: () -> Void
+  let readMute: () -> Bool?
+  let setMute: (Bool) -> Bool
   let observe: (@escaping () -> Void) -> AnyCancellable
 }
 
@@ -144,12 +145,16 @@ final class VolumeLimiter: ObservableObject {
     return true
   }
 
-  /// Native volume-down and mute keep their system behavior. Bound each increase before writing it.
-  func increaseVolume(fine: Bool) -> Float? {
+  func stepVolume(up: Bool, fine: Bool) -> Float? {
     guard let (output, cap) = self.activeControl(), let current = output.read() else { return nil }
     let step: Float = fine ? 1 / 64 : 1 / 16
     let ceiling = self.hardwareCap ?? cap
-    let target = current > cap ? ceiling : max(current, min(ceiling, current + step))
+    let target: Float
+    if up {
+      target = current > cap ? ceiling : max(current, min(ceiling, current + step))
+    } else {
+      target = min(ceiling, max(0, current - step))
+    }
     if abs(target - current) > 0.0001 {
       if target == ceiling {
         if self.verification == nil, !self.writeCeiling(on: output, cap: cap) { return nil }
@@ -157,7 +162,38 @@ final class VolumeLimiter: ObservableObject {
         return nil
       }
     }
-    if target > 0 { output.unmute() }
-    return target
+    if target > 0 {
+      if output.readMute() == true, !output.setMute(false) { return nil }
+      let key = PrefKey.mutedOutputVolumes.rawValue
+      if var levels = self.defaults.dictionary(forKey: key), levels.removeValue(forKey: output.id) != nil {
+        self.defaults.set(levels, forKey: key)
+      }
+    }
+    return min(cap, output.read() ?? target)
+  }
+
+  /// Outputs without a hardware mute switch use zero gain and restore their own saved level.
+  func toggleMute() -> Float? {
+    guard let (output, cap) = self.activeControl(), let current = output.read() else { return nil }
+    let ceiling = self.hardwareCap ?? cap
+    if let muted = output.readMute() {
+      if muted, current > cap, !self.writeCeiling(on: output, cap: cap) { return nil }
+      guard output.setMute(!muted) else { return nil }
+      return muted ? min(cap, output.read() ?? current) : 0
+    }
+
+    let key = PrefKey.mutedOutputVolumes.rawValue
+    var levels = self.defaults.dictionary(forKey: key) as? [String: Float] ?? [:]
+    if current > 0 {
+      guard output.write(0) else { return nil }
+      levels[output.id] = current
+    } else {
+      guard let saved = levels.removeValue(forKey: output.id) else { return 0 }
+      if saved >= ceiling {
+        guard self.writeCeiling(on: output, cap: cap) else { return nil }
+      } else if !output.write(saved) { return nil }
+    }
+    self.defaults.set(levels, forKey: key)
+    return min(cap, output.read() ?? 0)
   }
 }

@@ -100,6 +100,8 @@
             { "path": "DiagnosticLog.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
             { "path": "DDCCommunication.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
             { "path": "IntelDDC.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "CompactIndicator.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+            { "path": "IndicatorContent.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
             { "path": "OSDUtils.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
             { "path": "NightShiftTemperatureClient.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
             { "path": "NightShiftTemperatureController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },

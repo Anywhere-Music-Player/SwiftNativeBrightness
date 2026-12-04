@@ -26,14 +26,18 @@ extension VolumeOutput {
           AudioObjectIsPropertySettable(device.id, &volume, &writable) == noErr, writable.boolValue,
           device.virtualMainVolume(scope: .output) != nil else { return nil }
 
+    var mute = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyMute, mScope: kAudioObjectPropertyScopeOutput,
+                                          mElement: kAudioObjectPropertyElementMain)
+    var muteWritable = DarwinBoolean(false)
+    let hasMute = AudioObjectIsPropertySettable(device.id, &mute, &muteWritable) == noErr && muteWritable.boolValue
     self.init(id: uid, name: device.name, read: { device.virtualMainVolume(scope: .output) }, write: { value in
       let success = device.setVirtualMainVolume(value, scope: .output)
       if !success { os_log("Unable to set the output volume limit on %{public}@", type: .error, device.name) }
       return success
-    }, unmute: {
-      if device.isMuted(channel: 0, scope: .output) == true {
-        device.setMute(false, channel: 0, scope: .output)
-      }
+    }, readMute: {
+      hasMute ? device.isMuted(channel: 0, scope: .output) : nil
+    }, setMute: { muted in
+      hasMute && device.setMute(muted, channel: 0, scope: .output)
     }, observe: { changed in
       var address = AudioObjectPropertyAddress(mSelector: kAudioObjectPropertySelectorWildcard,
                                                mScope: kAudioObjectPropertyScopeWildcard, mElement: kAudioObjectPropertyElementWildcard)

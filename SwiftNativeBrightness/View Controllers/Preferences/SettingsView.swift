@@ -176,6 +176,18 @@ struct AppearanceSettingsView: View {
         }
       }
 
+      Section("On-screen indicators") {
+        Picker("Indicator style", selection: self.preferences.integer(.indicatorStyle)) {
+          Text("Compact (top right)").tag(IndicatorStyle.compact.rawValue)
+          Text("Classic (centered)").tag(IndicatorStyle.classic.rawValue)
+        }
+        HStack {
+          Text("Preview")
+          Spacer()
+          IndicatorStylePreview(style: IndicatorStyle(rawValue: self.preferences.integer(.indicatorStyle).wrappedValue) ?? .compact)
+        }
+      }
+
       Section("Display controls") {
         SettingsToggle("Show brightness slider", description: "Control hardware and software brightness from the menu.", isOn: self.preferences.boolean(.hideBrightness, inverted: true))
         SettingsToggle("Include built-in and Apple displays", description: "Also show their brightness sliders in SwiftNativeBrightness.", isOn: Binding(
@@ -210,6 +222,39 @@ struct AppearanceSettingsView: View {
       }
     }
     .formStyle(.grouped)
+  }
+}
+
+private struct IndicatorStylePreview: View {
+  let style: IndicatorStyle
+  private let level: Float = 0.75
+
+  var body: some View {
+    Group {
+      switch self.style {
+      case .compact:
+        IndicatorContent(image: .audioSpeaker, level: self.level)
+          .frame(width: IndicatorContent.size.width, height: IndicatorContent.size.height)
+          .clipShape(Capsule())
+      case .classic:
+        VStack(spacing: 10) {
+          Image(systemName: "speaker.wave.3.fill")
+            .font(.system(size: 32, weight: .medium))
+          HStack(spacing: 1) {
+            ForEach(0 ..< 16) { index in
+              Rectangle().fill(.primary.opacity(index < Int(self.level * 16) ? 0.9 : 0.2))
+            }
+          }
+          .frame(width: 76, height: 4)
+        }
+        .frame(width: 96, height: 96)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+      }
+    }
+    .padding(.vertical, 4)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("Volume indicator preview")
+    .accessibilityValue(Text(self.level, format: .percent))
   }
 }
 

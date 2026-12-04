@@ -20,6 +20,8 @@ final class ModernSettingsWindowController: NSWindowController {
       },
       afterChange: { key in
         switch key {
+        case .indicatorStyle:
+          OSDUtils.dismissIndicator()
         case .disableCombinedBrightness:
           app.configure()
         case .allowZeroSwBrightness:

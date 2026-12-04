@@ -35,6 +35,8 @@ In **Settings → Keyboard**, turn on **Limit volume by output**. Choose **Add O
 
 With Accessibility access, holding the system volume-up key stops at the selected output's limit. Moving the volume slider above the limit in Control Center brings it back down while SwiftNativeBrightness is running. Use the minus button beside an output to remove its limit.
 
+In **Settings → Appearance → Indicator style**, choose **Compact (top right)** or **Classic (centered)**. The preview below the picker shows the selected style for volume and brightness.
+
 ## Supported displays
 
 | Display | What you can control |

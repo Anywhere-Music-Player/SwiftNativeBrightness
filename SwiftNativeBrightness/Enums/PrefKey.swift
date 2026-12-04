@@ -1,5 +1,9 @@
 //  Copyright © MonitorControl. @JoniVR, @theOneyouseek, @waydabber and others
 
+enum IndicatorStyle: Int {
+  case compact, classic
+}
+
 enum PrefKey: String {
   /* -- App-wide settings -- */
 
@@ -23,6 +27,8 @@ enum PrefKey: String {
 
   case volumeLimiterEnabled
   case outputVolumeLimits
+  case indicatorStyle
+  case mutedOutputVolumes
 
   /// Don't listen to F14/F15
   case disableAltBrightnessKeys

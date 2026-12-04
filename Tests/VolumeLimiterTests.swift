@@ -7,6 +7,7 @@ private final class TestOutput {
   var writes: [Float] = []
   var changed: (() -> Void)?
   var muted = false
+  var hasHardwareMute = true
   var hardwareStep: Float?
   var acceptsWrites = true
 
@@ -25,7 +26,10 @@ private final class TestOutput {
         self.level = value
       }
       return true
-    }, unmute: { self.muted = false }, observe: { changed in
+    }, readMute: { self.hasHardwareMute ? self.muted : nil }, setMute: { muted in
+      self.muted = muted
+      return true
+    }, observe: { changed in
       self.changed = changed
       return AnyCancellable { self.changed = nil }
     })
@@ -56,7 +60,7 @@ private enum VolumeLimiterTests {
     precondition(dac.level == 0.87)
     dac.muted = true
     for _ in 0 ..< 50 {
-      precondition(limiter.increaseVolume(fine: false) == 0.91)
+      precondition(limiter.stepVolume(up: true, fine: false) == 0.91)
     }
     precondition(dac.writes == [0.91, 0.91] && !dac.muted)
     dac.level = 1
@@ -64,16 +68,32 @@ private enum VolumeLimiterTests {
     precondition(dac.level == 0.91)
     dac.changed?()
     dac.level = 0.25
-    precondition(limiter.increaseVolume(fine: true) == 0.265625)
+    precondition(limiter.stepVolume(up: true, fine: true) == 0.265625)
+    precondition(limiter.stepVolume(up: false, fine: true) == 0.25)
+    precondition(limiter.toggleMute() == 0 && dac.muted)
+    precondition(limiter.toggleMute() == 0.25 && !dac.muted)
+    precondition(limiter.stepVolume(up: true, fine: true) == 0.265625)
+    dac.hasHardwareMute = false
+    precondition(limiter.toggleMute() == 0 && dac.level == 0)
+    let reopened = VolumeLimiter(defaults: defaults, defaultOutputID: { selected })
+    reopened.refreshOutputs(outputs)
+    precondition(reopened.toggleMute() == 0.265625 && dac.level == 0.265625)
+    limiter.refreshOutputs(outputs)
+    precondition(limiter.toggleMute() == 0)
+    precondition(limiter.stepVolume(up: true, fine: false) == 0.0625)
+    precondition(limiter.stepVolume(up: false, fine: false) == 0)
+    precondition(limiter.toggleMute() == 0 && dac.level == 0)
+    dac.level = 0.265625
+    dac.hasHardwareMute = true
     dac.acceptsWrites = false
-    precondition(limiter.increaseVolume(fine: false) == nil && dac.level == 0.265625)
+    precondition(limiter.stepVolume(up: true, fine: false) == nil && dac.level == 0.265625)
     dac.acceptsWrites = true
 
     let queuedChange = dac.changed
     selected = headphones.id
     dac.level = 1
     queuedChange?()
-    precondition(dac.level == 1 && limiter.increaseVolume(fine: false) == nil)
+    precondition(dac.level == 1 && limiter.stepVolume(up: true, fine: false) == nil)
     limiter.refreshOutputs(outputs)
     precondition(dac.changed == nil && headphones.level == 0.65)
     headphones.level = 1
@@ -88,7 +108,7 @@ private enum VolumeLimiterTests {
     limiter.refreshOutputs([reconnected.control])
     precondition(reconnected.level == 0.91 && dac.level == 1)
     limiter.setLimit(for: dac.id, percent: 0)
-    precondition(reconnected.level == 0 && limiter.increaseVolume(fine: false) == 0)
+    precondition(reconnected.level == 0 && limiter.stepVolume(up: true, fine: false) == 0)
     limiter.setLimit(for: dac.id, percent: 100)
     precondition(!limiter.limitsCurrentOutput && reconnected.changed == nil && reconnected.level == 0)
 
@@ -99,7 +119,7 @@ private enum VolumeLimiterTests {
     precondition(reconnected.level == 0.75)
     let count = reconnected.writes.count
     for _ in 0 ..< 10 {
-      _ = limiter.increaseVolume(fine: false)
+      _ = limiter.stepVolume(up: true, fine: false)
       reconnected.changed?()
       precondition(reconnected.level <= 0.84)
     }
@@ -109,7 +129,7 @@ private enum VolumeLimiterTests {
 
     limiter.setEnabled(false)
     reconnected.level = 1
-    precondition(reconnected.changed == nil && limiter.increaseVolume(fine: false) == nil)
+    precondition(reconnected.changed == nil && limiter.stepVolume(up: true, fine: false) == nil)
     limiter.removeLimit(for: dac.id)
     limiter.setEnabled(true)
     precondition(reconnected.level == 1 && !limiter.limitsCurrentOutput)

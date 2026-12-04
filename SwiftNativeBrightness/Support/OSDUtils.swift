@@ -4,13 +4,6 @@ import Cocoa
 import os.log
 
 class OSDUtils: NSObject {
-  enum OSDImage: Int64 {
-    case brightness = 1
-    case audioSpeaker = 3
-    case audioSpeakerMuted = 4
-    case contrast = 0
-  }
-
   static func getOSDImageByCommand(command: Command, value: Float = 1) -> OSDImage {
     var osdImage: OSDImage
     switch command {
@@ -23,8 +16,9 @@ class OSDUtils: NSObject {
   }
 
   static func showOsd(displayID: CGDirectDisplayID, command: Command, value: Float, maxValue: Float = 1, roundChiclet: Bool = false, lock: Bool = false) {
-    self.withOSD { manager in
-      let osdImage = self.getOSDImageByCommand(command: command, value: value)
+    let osdImage = self.getOSDImageByCommand(command: command, value: value)
+    let level = maxValue > 0 ? min(1, max(0, value / maxValue)) : 0
+    self.present(on: displayID, image: osdImage, level: lock ? nil : level) { manager in
       let filledChiclets: Int
       let totalChiclets: Int
       if roundChiclet {
@@ -40,21 +34,53 @@ class OSDUtils: NSObject {
   }
 
   static func showOsdVolumeDisabled(displayID: CGDirectDisplayID) {
-    self.withOSD { manager in
+    self.present(on: displayID, image: .audioSpeakerMuted, level: nil) { manager in
       manager.showImage(22, onDisplayID: displayID, priority: 0x1F4, msecUntilFade: 1000)
     }
   }
 
   static func showOsdMuteDisabled(displayID: CGDirectDisplayID) {
-    self.withOSD { manager in
+    self.present(on: displayID, image: .audioSpeakerMuted, level: nil) { manager in
       manager.showImage(21, onDisplayID: displayID, priority: 0x1F4, msecUntilFade: 1000)
     }
   }
 
   static func popEmptyOsd(displayID: CGDirectDisplayID, command: Command) {
+    guard self.usesClassicIndicator else { return }
     self.withOSD { manager in
       let osdImage = self.getOSDImageByCommand(command: command)
       manager.showImage(osdImage.rawValue, onDisplayID: displayID, priority: 0x1F4, msecUntilFade: 0)
+    }
+  }
+
+  private static var compactIndicator: CompactIndicator?
+  private static var classicDisplay: CGDirectDisplayID?
+  private static var usesClassicIndicator: Bool {
+    prefs.integer(forKey: PrefKey.indicatorStyle.rawValue) == IndicatorStyle.classic.rawValue
+  }
+
+  static func dismissIndicator() {
+    self.compactIndicator?.hide()
+    if let display = self.classicDisplay {
+      self.classicDisplay = nil
+      self.withOSD { $0.fadeClassicImage(onDisplay: display) }
+    }
+  }
+
+  private static func present(on display: CGDirectDisplayID, image: OSDImage, level: Float?, classic: @escaping (OSDUIHelperProtocol) -> Void) {
+    guard Thread.isMainThread else {
+      DispatchQueue.main.async { self.present(on: display, image: image, level: level, classic: classic) }
+      return
+    }
+    if self.usesClassicIndicator {
+      if let previous = self.classicDisplay, previous != display { self.dismissIndicator() }
+      self.compactIndicator?.hide()
+      self.classicDisplay = display
+      self.withOSD(classic)
+    } else {
+      if self.classicDisplay != nil { self.dismissIndicator() }
+      if self.compactIndicator == nil { self.compactIndicator = CompactIndicator() }
+      self.compactIndicator?.show(on: display, image: image, level: level)
     }
   }
 

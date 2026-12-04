@@ -9,7 +9,8 @@ import os.log
 class MediaKeyTapManager: MediaKeyTapDelegate {
   var mediaKeyTap: MediaKeyTap?
   var keyRepeatTimers: [MediaKey: Timer] = [:]
-  private var increasesSystemVolume = false
+  private let volumeKeys: [MediaKey] = [.volumeUp, .volumeDown, .mute]
+  private var controlsLimitedOutput = false
 
   func handle(mediaKey: MediaKey, event: KeyEvent?, modifiers: NSEvent.ModifierFlags?) {
     let isPressed = event?.keyPressed ?? true
@@ -21,7 +22,7 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
     if isPressed, isCommand, !isControl, mediaKey == .brightnessDown, DisplayManager.engageMirror() {
       return
     }
-    let isLimitedVolumeKey = mediaKey == .volumeUp && self.increasesSystemVolume
+    let isLimitedVolumeKey = self.controlsLimitedOutput && self.volumeKeys.contains(mediaKey)
     guard app.sleepID == 0, app.reconfigureID == 0 || isLimitedVolumeKey else {
       return
     }
@@ -29,8 +30,19 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
       return
     }
     if isLimitedVolumeKey {
-      if isPressed, let value = app.volumeLimiter.increaseVolume(fine: isOption && isShift) {
-        OSDUtils.showOsd(displayID: CGMainDisplayID(), command: .audioSpeakerVolume, value: value)
+      guard isPressed else {
+        if mediaKey != .mute, !isOption || isShift { app.playVolumeChangedSound() }
+        return
+      }
+      let level: Float?
+      if mediaKey == .mute {
+        guard !isRepeat else { return }
+        level = app.volumeLimiter.toggleMute()
+      } else {
+        level = app.volumeLimiter.stepVolume(up: mediaKey == .volumeUp, fine: isOption && isShift)
+      }
+      if let level {
+        OSDUtils.showOsd(displayID: CGMainDisplayID(), command: .audioSpeakerVolume, value: level)
       }
       return
     }
@@ -185,9 +197,9 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
         keys.removeAll { keysToDelete.contains($0) }
       }
     }
-    // Preserve explicit DDC routing. Only take over volume-up when macOS owns the keys.
-    self.increasesSystemVolume = !keys.contains(.volumeUp) && app.volumeLimiter.limitsCurrentOutput && app.sleepID == 0
-    if self.increasesSystemVolume { keys.append(.volumeUp) }
+    // Keep DDC routing intact. A capped system output handles all three keys so only its selected indicator appears.
+    self.controlsLimitedOutput = !keys.contains(.volumeUp) && app.volumeLimiter.limitsCurrentOutput && app.sleepID == 0
+    if self.controlsLimitedOutput { keys.append(contentsOf: self.volumeKeys) }
     self.mediaKeyTap?.stop()
     // returning an empty array listens for all mediakeys in MediaKeyTap
     if keys.count > 0 {

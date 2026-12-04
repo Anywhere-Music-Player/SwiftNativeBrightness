@@ -162,6 +162,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func setDefaultPrefs() {
+    let oldIndicatorKey = "showCenteredVolumeLimitIndicator"
+    if let oldValue = prefs.object(forKey: oldIndicatorKey) as? Bool {
+      if prefs.object(forKey: PrefKey.indicatorStyle.rawValue) == nil {
+        prefs.set((oldValue ? IndicatorStyle.classic : .compact).rawValue, forKey: PrefKey.indicatorStyle.rawValue)
+      }
+      prefs.removeObject(forKey: oldIndicatorKey)
+    }
     prefs.register(defaults: [
       PrefKey.showDisplayResolution.rawValue: true,
       PrefKey.showSystemControls.rawValue: true,
