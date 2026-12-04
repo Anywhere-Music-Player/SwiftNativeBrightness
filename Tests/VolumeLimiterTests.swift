@@ -67,26 +67,35 @@ private enum VolumeLimiterTests {
     dac.changed?()
     precondition(dac.level == 0.91)
     dac.changed?()
+    dac.level = 0.79167956
+    for percent in 80 ... 91 {
+      let expected = Float(percent) / 100
+      precondition(limiter.stepVolume(up: true, fine: true) == expected && dac.level == expected)
+    }
+    precondition(limiter.stepVolume(up: true, fine: true) == 0.91 && dac.level == 0.91)
+    precondition(limiter.stepVolume(up: false, fine: true) == 0.90 && dac.level == 0.90)
+    dac.level = 0.84871966
+    precondition(limiter.stepVolume(up: true, fine: true) == 0.86 && dac.level == 0.86)
     dac.level = 0.25
-    precondition(limiter.stepVolume(up: true, fine: true) == 0.265625)
+    precondition(limiter.stepVolume(up: true, fine: true) == 0.26)
     precondition(limiter.stepVolume(up: false, fine: true) == 0.25)
     precondition(limiter.toggleMute() == 0 && dac.muted)
     precondition(limiter.toggleMute() == 0.25 && !dac.muted)
-    precondition(limiter.stepVolume(up: true, fine: true) == 0.265625)
+    precondition(limiter.stepVolume(up: true, fine: true) == 0.26)
     dac.hasHardwareMute = false
     precondition(limiter.toggleMute() == 0 && dac.level == 0)
     let reopened = VolumeLimiter(defaults: defaults, defaultOutputID: { selected })
     reopened.refreshOutputs(outputs)
-    precondition(reopened.toggleMute() == 0.265625 && dac.level == 0.265625)
+    precondition(reopened.toggleMute() == 0.26 && dac.level == 0.26)
     limiter.refreshOutputs(outputs)
     precondition(limiter.toggleMute() == 0)
     precondition(limiter.stepVolume(up: true, fine: false) == 0.0625)
     precondition(limiter.stepVolume(up: false, fine: false) == 0)
     precondition(limiter.toggleMute() == 0 && dac.level == 0)
-    dac.level = 0.265625
+    dac.level = 0.26
     dac.hasHardwareMute = true
     dac.acceptsWrites = false
-    precondition(limiter.stepVolume(up: true, fine: false) == nil && dac.level == 0.265625)
+    precondition(limiter.stepVolume(up: true, fine: false) == nil && dac.level == 0.26)
     dac.acceptsWrites = true
 
     let queuedChange = dac.changed
@@ -130,6 +139,22 @@ private enum VolumeLimiterTests {
     limiter.setEnabled(false)
     reconnected.level = 1
     precondition(reconnected.changed == nil && limiter.stepVolume(up: true, fine: false) == nil)
+    defaults.set(true, forKey: PrefKey.useFineScaleVolume.rawValue)
+    precondition(limiter.canUseFineScale && !limiter.limitsCurrentOutput && reconnected.changed == nil)
+    reconnected.level = 0.50
+    for percent in 51 ... 59 {
+      precondition(limiter.stepVolume(up: true, fine: true) == Float(percent) / 100)
+    }
+    precondition(reconnected.level == 0.625)
+    for percent in (50 ... 58).reversed() {
+      precondition(limiter.stepVolume(up: false, fine: true) == Float(percent) / 100)
+    }
+    precondition(reconnected.level == 0.50)
+    reconnected.level = 0.75
+    precondition(limiter.stepVolume(up: false, fine: true) == 0.74)
+    defaults.set(false, forKey: PrefKey.useFineScaleVolume.rawValue)
+    precondition(!limiter.canUseFineScale && limiter.stepVolume(up: false, fine: true) == nil)
+    reconnected.level = 1
     limiter.removeLimit(for: dac.id)
     limiter.setEnabled(true)
     precondition(reconnected.level == 1 && !limiter.limitsCurrentOutput)

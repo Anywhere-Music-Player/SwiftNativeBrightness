@@ -31,6 +31,9 @@ final class VolumeLimiter: ObservableObject {
   private var observedID: String?
   private var verification: DispatchWorkItem?
   private var hardwareCap: Float?
+  // One DAC step may span several percentages. Keep the keyboard's position
+  // while the device still reports the level it accepted for the last request.
+  private var fineStep: (requested: Float, observed: Float, awaitingReadback: Bool)?
   var keyboardRoutingChanged: (() -> Void)?
 
   init(defaults: UserDefaults, defaultOutputID: @escaping () -> String?) {
@@ -92,10 +95,15 @@ final class VolumeLimiter: ObservableObject {
 
   var limitsCurrentOutput: Bool { self.cap != nil }
 
+  var canUseFineScale: Bool {
+    self.currentOutput != nil && self.defaults.bool(forKey: PrefKey.useFineScaleVolume.rawValue)
+  }
+
   private func updateMonitoring(rebind: Bool = false) {
     self.verification?.cancel()
     self.verification = nil
     self.hardwareCap = nil
+    self.fineStep = nil
     let id = self.limitsCurrentOutput ? self.currentOutput?.id : nil
     let routeChanged = self.observedID != id
     if rebind || routeChanged {
@@ -109,8 +117,9 @@ final class VolumeLimiter: ObservableObject {
     if routeChanged, !rebind { self.keyboardRoutingChanged?() }
   }
 
-  private func activeControl() -> (VolumeOutput, Float)? {
-    guard let cap = self.cap, let output = self.currentOutput,
+  private func activeControl(forKeyboard: Bool = false) -> (VolumeOutput, Float)? {
+    let effectiveCap = self.cap ?? (forKeyboard && self.canUseFineScale ? 1 : nil)
+    guard let cap = effectiveCap, let output = self.currentOutput,
           output.id == self.defaultOutputID() else { return nil }
     return (output, cap)
   }
@@ -146,14 +155,27 @@ final class VolumeLimiter: ObservableObject {
   }
 
   func stepVolume(up: Bool, fine: Bool) -> Float? {
-    guard let (output, cap) = self.activeControl(), let current = output.read() else { return nil }
-    let step: Float = fine ? 1 / 64 : 1 / 16
+    guard let (output, cap) = self.activeControl(forKeyboard: true), let current = output.read() else { return nil }
     let ceiling = self.hardwareCap ?? cap
+    let requested: Float
     let target: Float
-    if up {
-      target = current > cap ? ceiling : max(current, min(ceiling, current + step))
+    if fine {
+      var base = min(cap, current)
+      if let last = self.fineStep, current == last.observed ||
+        (last.awaitingReadback && abs(current - last.requested) <= 0.01) {
+        base = last.requested
+      }
+      requested = min(cap, KeyboardStep.nextPercent(from: base, up: up))
+      target = min(ceiling, requested)
     } else {
-      target = min(ceiling, max(0, current - step))
+      self.fineStep = nil
+      let coarseStep: Float = 1 / 16
+      if up {
+        target = current > cap ? ceiling : max(current, min(ceiling, current + coarseStep))
+      } else {
+        target = min(ceiling, max(0, current - coarseStep))
+      }
+      requested = target
     }
     if abs(target - current) > 0.0001 {
       if target == ceiling {
@@ -169,12 +191,18 @@ final class VolumeLimiter: ObservableObject {
         self.defaults.set(levels, forKey: key)
       }
     }
-    return min(cap, output.read() ?? target)
+    let observed = output.read() ?? current
+    if fine {
+      self.fineStep = (requested, observed, observed == current && target != current)
+      return requested
+    }
+    return min(cap, observed)
   }
 
   /// Outputs without a hardware mute switch use zero gain and restore their own saved level.
   func toggleMute() -> Float? {
-    guard let (output, cap) = self.activeControl(), let current = output.read() else { return nil }
+    self.fineStep = nil
+    guard let (output, cap) = self.activeControl(forKeyboard: true), let current = output.read() else { return nil }
     let ceiling = self.hardwareCap ?? cap
     if let muted = output.readMute() {
       if muted, current > cap, !self.writeCeiling(on: output, cap: cap) { return nil }

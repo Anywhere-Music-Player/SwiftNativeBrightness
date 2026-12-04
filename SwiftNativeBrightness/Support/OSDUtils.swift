@@ -26,7 +26,7 @@ class OSDUtils: NSObject {
         filledChiclets = Int(round(osdChiclet))
         totalChiclets = 16
       } else {
-        filledChiclets = Int(value * 100)
+        filledChiclets = Int((value * 100).rounded())
         totalChiclets = Int(maxValue * 100)
       }
       manager.showImage(osdImage.rawValue, onDisplayID: displayID, priority: 0x1F4, msecUntilFade: 1000, filledChiclets: UInt32(filledChiclets), totalChiclets: UInt32(totalChiclets), locked: lock)

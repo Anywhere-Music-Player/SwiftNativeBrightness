@@ -86,7 +86,8 @@ class Display: Equatable {
   }
 
   func calcNewBrightness(isUp: Bool, isSmallIncrement: Bool) -> Float {
-    let step: Float = (isUp ? 1 : -1) / (isSmallIncrement ? 64.0 : 16.0)
+    if isSmallIncrement { return KeyboardStep.nextPercent(from: self.getBrightness(), up: isUp) }
+    let step: Float = (isUp ? 1 : -1) / 16
     let delta = step / 4
     return min(max(0, ceil((self.getBrightness() + delta) / step) * step), 1)
   }

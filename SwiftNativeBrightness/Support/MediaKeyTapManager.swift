@@ -10,7 +10,7 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
   var mediaKeyTap: MediaKeyTap?
   var keyRepeatTimers: [MediaKey: Timer] = [:]
   private let volumeKeys: [MediaKey] = [.volumeUp, .volumeDown, .mute]
-  private var controlsLimitedOutput = false
+  private var controlsSystemVolume = false
 
   func handle(mediaKey: MediaKey, event: KeyEvent?, modifiers: NSEvent.ModifierFlags?) {
     let isPressed = event?.keyPressed ?? true
@@ -22,14 +22,17 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
     if isPressed, isCommand, !isControl, mediaKey == .brightnessDown, DisplayManager.engageMirror() {
       return
     }
-    let isLimitedVolumeKey = self.controlsLimitedOutput && self.volumeKeys.contains(mediaKey)
-    guard app.sleepID == 0, app.reconfigureID == 0 || isLimitedVolumeKey else {
+    let isVolumeKey = self.volumeKeys.contains(mediaKey)
+    let isSystemVolumeKey = self.controlsSystemVolume && isVolumeKey
+    guard app.sleepID == 0, app.reconfigureID == 0 || isSystemVolumeKey else {
       return
     }
     if isPressed, self.handleOpenPrefPane(mediaKey: mediaKey, event: event, modifiers: modifiers) {
       return
     }
-    if isLimitedVolumeKey {
+    let fineScaleKey: PrefKey = isVolumeKey ? .useFineScaleVolume : .useFineScaleBrightness
+    let isSmallIncrement = prefs.bool(forKey: fineScaleKey.rawValue) != (isOption && isShift)
+    if isSystemVolumeKey {
       guard isPressed else {
         if mediaKey != .mute, !isOption || isShift { app.playVolumeChangedSound() }
         return
@@ -39,21 +42,14 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
         guard !isRepeat else { return }
         level = app.volumeLimiter.toggleMute()
       } else {
-        level = app.volumeLimiter.stepVolume(up: mediaKey == .volumeUp, fine: isOption && isShift)
+        level = app.volumeLimiter.stepVolume(up: mediaKey == .volumeUp, fine: isSmallIncrement)
       }
       if let level {
         OSDUtils.showOsd(displayID: CGMainDisplayID(), command: .audioSpeakerVolume, value: level)
       }
       return
     }
-    var isSmallIncrement = isOption && isShift
     let isContrast = isControl && isOption && isCommand
-    if [.brightnessUp, .brightnessDown].contains(mediaKey), prefs.bool(forKey: PrefKey.useFineScaleBrightness.rawValue) {
-      isSmallIncrement = !isSmallIncrement
-    }
-    if [.volumeUp, .volumeDown, .mute].contains(mediaKey), prefs.bool(forKey: PrefKey.useFineScaleVolume.rawValue) {
-      isSmallIncrement = !isSmallIncrement
-    }
     if isPressed, isControl, !isOption, mediaKey == .brightnessUp || mediaKey == .brightnessDown {
       self.handleDirectedBrightness(isCommandModifier: isCommand, isUp: mediaKey == .brightnessUp, isSmallIncrement: isSmallIncrement)
       return
@@ -170,7 +166,8 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
     if [KeyboardBrightness.media.rawValue, KeyboardBrightness.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardBrightness.rawValue)) {
       keys.append(contentsOf: [.brightnessUp, .brightnessDown])
     }
-    if [KeyboardVolume.media.rawValue, KeyboardVolume.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardVolume.rawValue)) {
+    let usesVolumeMediaKeys = [KeyboardVolume.media.rawValue, KeyboardVolume.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardVolume.rawValue))
+    if usesVolumeMediaKeys {
       keys.append(contentsOf: [.mute, .volumeUp, .volumeDown])
     }
     // Remove brightness keys if no external displays are connected, but only if brightness fine control is not active
@@ -197,9 +194,10 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
         keys.removeAll { keysToDelete.contains($0) }
       }
     }
-    // Keep DDC routing intact. A capped system output handles all three keys so only its selected indicator appears.
-    self.controlsLimitedOutput = !keys.contains(.volumeUp) && app.volumeLimiter.limitsCurrentOutput && app.sleepID == 0
-    if self.controlsLimitedOutput { keys.append(contentsOf: self.volumeKeys) }
+    // Claim system volume keys together only when DDC has no target.
+    self.controlsSystemVolume = !keys.contains(.volumeUp) && app.sleepID == 0 &&
+      (app.volumeLimiter.limitsCurrentOutput || (usesVolumeMediaKeys && app.volumeLimiter.canUseFineScale))
+    if self.controlsSystemVolume { keys.append(contentsOf: self.volumeKeys) }
     self.mediaKeyTap?.stop()
     // returning an empty array listens for all mediakeys in MediaKeyTap
     if keys.count > 0 {

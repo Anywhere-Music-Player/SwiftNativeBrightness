@@ -24,18 +24,39 @@ In **Settings**, you can assign shortcuts, sync brightness across displays, show
   <img src=".github/settings-general.png" width="840" alt="Settings window with a sidebar and general preferences">
 </details>
 
+## Choose a brightness and volume indicator
+
+Open **Settings → Appearance → Indicator style**. The preview updates as you switch styles. When SwiftNativeBrightness handles a brightness, volume or mute key, it shows one indicator in the selected style.
+
+**Compact (top right)** shows the level as a percentage in a small panel.
+
+<img src=".github/indicators/compact-settings.png" width="610" alt="Appearance settings with Compact (top right) selected and its 75% volume preview">
+
+**Classic (centered)** shows the familiar speaker or brightness symbol above a segmented bar.
+
+<img src=".github/indicators/classic-settings.png" width="610" alt="Appearance settings with Classic (centered) selected and its segmented volume preview">
+
+The compact panel uses the same position for volume, brightness and mute.
+
+<p>
+  <img src=".github/indicators/volume.png" width="200" alt="Volume at 91%">
+  <img src=".github/indicators/brightness.png" width="200" alt="Brightness at 63%">
+  <img src=".github/indicators/mute.png" width="200" alt="Muted at 0%">
+</p>
+
 ## Set a volume limit for each output
 
-In **Settings → Keyboard**, turn on **Limit volume by output**. Choose **Add Output…**, select a device with adjustable macOS volume, and drag its slider to the maximum you want. For example, a USB DAC can have a 91% limit and headphones a 65% limit. SwiftNativeBrightness remembers both and applies the matching limit when you switch outputs or reconnect a device.
+In **Settings → Keyboard**, turn on **Limit volume by output**, choose **Add Output…** and set a maximum for each device with adjustable macOS volume. The settings below give the D10s USB DAC a 91% limit and headphones a 65% limit. Switching outputs or reconnecting a device restores its own limit.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/settings-volume-limits-dark.png">
-  <img src=".github/settings-volume-limits.png" width="740" alt="Volume settings with D10s selected at 91% and headphones capped at 65%">
-</picture>
+<img src=".github/indicators/output-limits.png" width="615" alt="Output volume limits with the current D10s capped at 91%, headphones at 65%, and the Add Output button">
 
-With Accessibility access, holding the system volume-up key stops at the selected output's limit. Moving the volume slider above the limit in Control Center brings it back down while SwiftNativeBrightness is running. Use the minus button beside an output to remove its limit.
+With Accessibility access, holding **Volume Up** stops at the active output’s limit. If you move the Control Center slider above that limit while SwiftNativeBrightness is running, the app brings it back down. Click the minus button beside a device to remove its limit.
 
-In **Settings → Appearance → Indicator style**, choose **Compact (top right)** or **Classic (centered)**. The preview below the picker shows the selected style for volume and brightness.
+## Adjust volume and brightness in 1% steps
+
+In **Settings → Keyboard**, turn on **Use fine OSD scale for volume**. Each press of a volume key changes the requested level by one percentage point, including on outputs with a limit. For example, starting at 89% with a 91% cap, three presses of **Volume Up** show **90% → 91% → 91%**. A DAC with discrete hardware levels applies the closest level it supports within the limit.
+
+**Use fine OSD scale for brightness and contrast** enables the same keyboard precision for display adjustments. Hold **Option + Shift** with a media key to temporarily switch between fine and regular steps.
 
 ## Supported displays
 
@@ -47,7 +68,7 @@ In **Settings → Appearance → Indicator style**, choose **Compact (top right)
 
 Hardware control depends on the monitor and the connection. The built-in HDMI port on the 2018 Intel Mac mini, M1 Macs and the base M2 Mac mini does not support this app's DDC control. Try a direct USB-C connection if available. DisplayLink docks and monitors that require a proprietary control protocol use software dimming.
 
-Dark Mode, Night Shift, Night Shift temperature and True Tone are available from the menu where macOS and the display support them. On macOS Tahoe the system brightness indicator may omit the percentage. If a display stops responding, **Settings → Diagnostics** lets you copy the latest 200 local events. An intermittent Night Shift temperature slider freeze is still under investigation.
+Dark Mode, Night Shift, Night Shift temperature and True Tone are available from the menu where macOS and the display support them. If a display stops responding, **Settings → Diagnostics** lets you copy the latest 200 local events. An intermittent Night Shift temperature slider freeze is still under investigation.
 
 ## Build from source
 

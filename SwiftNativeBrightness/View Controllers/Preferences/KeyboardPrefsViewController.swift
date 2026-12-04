@@ -180,6 +180,7 @@ class KeyboardPrefsViewController: NSViewController {
       prefs.set(false, forKey: PrefKey.useFineScaleBrightness.rawValue)
     default: break
     }
+    app.updateMediaKeyTap()
     self.updateGridLayout()
   }
 
@@ -191,6 +192,7 @@ class KeyboardPrefsViewController: NSViewController {
       prefs.set(false, forKey: PrefKey.useFineScaleVolume.rawValue)
     default: break
     }
+    app.updateMediaKeyTap()
   }
 
   @IBAction func separateCombinedScale(_ sender: NSButton) {

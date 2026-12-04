@@ -468,7 +468,7 @@ class OtherDisplay: Display {
   func calcNewValue(currentValue: Float, isUp: Bool, isSmallIncrement: Bool, half: Bool = false) -> Float {
     let nextValue: Float
     if isSmallIncrement {
-      nextValue = currentValue + (isUp ? 0.01 : -0.01)
+      nextValue = KeyboardStep.nextPercent(from: currentValue, up: isUp)
     } else {
       let osdChicletFromValue = OSDUtils.chiclet(fromValue: currentValue, maxValue: 1, half: half)
       let distance = OSDUtils.getDistance(fromNearestChiclet: osdChicletFromValue)
