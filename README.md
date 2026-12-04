@@ -1,4 +1,7 @@
-# SwiftNativeBrightness
+<p align="center">
+  <img src="SwiftNativeBrightness.svg" width="112" height="112" alt="SwiftNativeBrightness icon">
+</p>
+<h1 align="center">SwiftNativeBrightness</h1>
 
 Control display brightness from your Mac keyboard or menu bar, and set a maximum volume for each audio output. Each display has its own brightness slider. The menu can also adjust a compatible monitor's volume and contrast, switch between light and dark appearance, and change Night Shift warmth.
 
