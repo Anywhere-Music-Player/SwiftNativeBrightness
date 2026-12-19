@@ -250,8 +250,8 @@
 /* Class = "NSMenuItem"; title = "Disable keyboard"; ObjectID = "zHa-xo-XPW"; */
 "zHa-xo-XPW.title" = "키보드 비활성화";
 
-/* Class = "NSButtonCell"; title = "Donate"; ObjectID = "ZKk-ve-rS4"; */
-"ZKk-ve-rS4.title" = "Support MonitorControl";
+/* Class = "NSButtonCell"; title = "Report an Issue"; ObjectID = "ZKk-ve-rS4"; */
+"ZKk-ve-rS4.title" = "문제 신고";
 
 /* Class = "NSTextFieldCell"; title = "Combined dimming switchover point:"; ObjectID = "zv8-pZ-OPy"; */
 "zv8-pZ-OPy.title" = "통합된 밝기 조절 전환 지점:";

@@ -1283,7 +1283,7 @@
                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="Dqc-RQ-Lbc">
                                 <rect key="frame" x="247" y="32" width="227" height="16"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <textFieldCell key="cell" lineBreakMode="clipping" alignment="left" title="#bc-ignore!" id="e0q-fb-k7R">
+                                <textFieldCell key="cell" lineBreakMode="clipping" alignment="left" title="Anywhere Music Player" id="e0q-fb-k7R">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1337,12 +1337,12 @@
                             <button verticalHuggingPriority="750" id="vS5-oh-3k6">
                                 <rect key="frame" x="476" y="23" width="200" height="32"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
-                                <buttonCell key="cell" type="push" title="Support MonitorControl" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="ZKk-ve-rS4">
+                                <buttonCell key="cell" type="push" title="Report an Issue" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="ZKk-ve-rS4">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                 </buttonCell>
                                 <connections>
-                                    <action selector="openDonate:" target="7uI-eE-yxm" id="vXV-ri-tCT"/>
+                                    <action selector="reportIssue:" target="7uI-eE-yxm" id="vXV-ri-tCT"/>
                                 </connections>
                             </button>
                             <button verticalHuggingPriority="750" id="W2f-KE-6PO">
@@ -1367,7 +1367,6 @@
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="copyrightLabel" destination="Dqc-RQ-Lbc" id="lGL-A6-Lto"/>
                         <outlet property="versionLabel" destination="tMg-qE-zTW" id="G1o-YJ-X4n"/>
                     </connections>
                 </viewController>

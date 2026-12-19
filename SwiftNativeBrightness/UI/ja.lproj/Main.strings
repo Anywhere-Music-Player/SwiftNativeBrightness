@@ -164,8 +164,8 @@
 /* Class = "NSTextFieldCell"; title = "Volume up"; ObjectID = "Z3w-eR-qDF"; */
 "Z3w-eR-qDF.title" = "音量 アップ";
 
-/* Class = "NSButtonCell"; title = "Donate"; ObjectID = "ZKk-ve-rS4"; */
-"ZKk-ve-rS4.title" = "Support MonitorControl";
+/* Class = "NSButtonCell"; title = "Report an Issue"; ObjectID = "ZKk-ve-rS4"; */
+"ZKk-ve-rS4.title" = "問題を報告";
 
 /* Class = "NSButtonCell"; title = "Use hardware DDC control"; ObjectID = "ZdU-gV-V05"; */
 "ZdU-gV-V05.title" = "ハードウェアDDC制御を使用する";
@@ -182,8 +182,8 @@
 /* Class = "NSButtonCell"; title = "Disable macOS volume OSD"; ObjectID = "bkM-Px-U3b"; */
 "bkM-Px-U3b.title" = "macOSのボリュームOSDを無効";
 
-/* Class = "NSTextFieldCell"; title = "#bc-ignore!"; ObjectID = "e0q-fb-k7R"; */
-"e0q-fb-k7R.title" = "#bc-ignore!";
+/* Class = "NSTextFieldCell"; title = "Anywhere Music Player"; ObjectID = "e0q-fb-k7R"; */
+"e0q-fb-k7R.title" = "Anywhere Music Player";
 
 /* Class = "NSTextFieldCell"; title = "Normally keyboard controls change one OSD chiclet worth of value and Shift+Option allows fine control. This makes fine control default."; ObjectID = "f6J-Ui-uMB"; */
 "f6J-Ui-uMB.title" = "通常、キーボード制御では、OSDスケールを1ずつ変更し、さらにShift+Option を使用することで微調整できます。このオプションでは、細かい制御がデフォルトになります。";

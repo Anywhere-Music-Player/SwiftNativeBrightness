@@ -164,8 +164,8 @@
 /* Class = "NSTextFieldCell"; title = "Volume up"; ObjectID = "Z3w-eR-qDF"; */
 "Z3w-eR-qDF.title" = "वॉल्यूम बढ़ाएँ";
 
-/* Class = "NSButtonCell"; title = "Donate"; ObjectID = "ZKk-ve-rS4"; */
-"ZKk-ve-rS4.title" = "Support MonitorControl";
+/* Class = "NSButtonCell"; title = "Report an Issue"; ObjectID = "ZKk-ve-rS4"; */
+"ZKk-ve-rS4.title" = "समस्या की रिपोर्ट करें";
 
 /* Class = "NSButtonCell"; title = "Use hardware DDC control"; ObjectID = "ZdU-gV-V05"; */
 "ZdU-gV-V05.title" = "हार्डवेयर डीडीसी नियंत्रण का उपयोग करें";
@@ -182,8 +182,8 @@
 /* Class = "NSButtonCell"; title = "Disable macOS volume OSD"; ObjectID = "bkM-Px-U3b"; */
 "bkM-Px-U3b.title" = "मैक ओएस वॉल्यूम ओएसडी निष्क्रिय करें";
 
-/* Class = "NSTextFieldCell"; title = "#bc-ignore!"; ObjectID = "e0q-fb-k7R"; */
-"e0q-fb-k7R.title" = "#बी. सी.-अज्ञानी!";
+/* Class = "NSTextFieldCell"; title = "Anywhere Music Player"; ObjectID = "e0q-fb-k7R"; */
+"e0q-fb-k7R.title" = "Anywhere Music Player";
 
 /* Class = "NSTextFieldCell"; title = "Normally keyboard controls change one OSD chiclet worth of value and Shift+Option allows fine control. This makes fine control default."; ObjectID = "f6J-Ui-uMB"; */
 "f6J-Ui-uMB.title" = "आम तौर पर कीबोर्ड नियंत्रण एक ओएसडी चिकलेट के मूल्य को बदलते हैं और शिफ्ट + ऑप्शन ठीक नियंत्रण की अनुमति देता है। यह ठीक नियंत्रण डिफ़ॉल्ट बनाता है।";

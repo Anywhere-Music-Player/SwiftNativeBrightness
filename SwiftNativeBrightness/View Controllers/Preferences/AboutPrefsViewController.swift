@@ -4,22 +4,18 @@ import Cocoa
 
 class AboutPrefsViewController: NSViewController {
   @IBOutlet var versionLabel: NSTextField!
-  @IBOutlet var copyrightLabel: NSTextField!
 
   override func viewDidLoad() {
     super.viewDidLoad()
     self.setAppInfo()
-    self.setCopyrightInfo()
   }
 
   @IBAction func checkForUpdates(sender: NSButton) {
     app.checkForUpdates(sender)
   }
 
-  @IBAction func openDonate(_: NSButton) {
-    if let url = URL(string: "https://opencollective.com/monitorcontrol/donate") {
-      NSWorkspace.shared.open(url)
-    }
+  @IBAction func reportIssue(_: NSButton) {
+    NSWorkspace.shared.open(AppDelegate.projectURL.appendingPathComponent("issues/new/choose"))
   }
 
   @IBAction func openWebPage(_: NSButton) {
@@ -41,11 +37,5 @@ class AboutPrefsViewController: NSViewController {
     let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") ?? "error"
 
     self.versionLabel.stringValue = "\(versionName) \(versionNumber) \(buildName) \(buildNumber)"
-  }
-
-  func setCopyrightInfo() {
-    let copyright = NSLocalizedString("Copyright Ⓒ MonitorControl, ", comment: "Version")
-    let year = Calendar.current.component(.year, from: Date())
-    self.copyrightLabel.stringValue = "\(copyright) \(year)"
   }
 }
