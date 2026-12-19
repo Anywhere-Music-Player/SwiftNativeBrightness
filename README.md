@@ -1,76 +1,105 @@
-<p align="center">
-  <img src="SwiftNativeBrightness.svg" width="112" height="112" alt="SwiftNativeBrightness icon">
-</p>
-<h1 align="center">SwiftNativeBrightness</h1>
-
-Control display brightness from your Mac keyboard or menu bar, and set a maximum volume for each audio output. Each display has its own brightness slider. The menu can also adjust a compatible monitor's volume and contrast, switch between light and dark appearance, and change Night Shift warmth.
-
-**[Download for macOS 14 or later](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases/latest)** · [Release notes](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases) · [Report an issue](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/issues/new/choose)
+<h1 align="center">
+  <img src="SwiftNativeBrightness.svg" width="88" height="88" alt=""><br>
+  SwiftNativeBrightness
+</h1>
 
 <p align="center">
-  <img src=".github/screenshot.png" width="300" alt="Menu bar controls for display brightness and Night Shift warmth">
+  <strong>Use your Mac’s brightness keys on external monitors.</strong><br>
+  Dim one screen or sync them all. Adjust Night Shift and set a volume limit for each audio output.
 </p>
 
-## Install and use
+<p align="center">
+  <strong><a href="https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases/latest">Download for macOS 14+</a></strong> ·
+  <a href="https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases">Release notes</a> ·
+  <a href="https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/issues/new/choose">Get help</a>
+</p>
 
-1. Download the ZIP from the latest release, unzip it, and move **SwiftNativeBrightness.app** to Applications. Published builds are signed with Developer ID and notarized by Apple.
-2. Open the app and click the brightness icon in the menu bar. Drag a display's slider or use the brightness keys on your keyboard.
-3. To use Apple's brightness and media keys, allow SwiftNativeBrightness in **System Settings → Privacy & Security → Accessibility**. If another display utility handles the same keys, quit it first.
+<p align="center">
+  <a href=".github/readme/menu.png"><img src=".github/readme/menu.png" width="880" alt="Two menu bar setups. The light menu shows separate brightness sliders, monitor contrast and volume. The dark menu shows dimmer screens and Night Shift at 63%."></a>
+</p>
 
-In **Settings**, you can assign shortcuts, sync brightness across displays, show percentages and resolutions, or enable launch at login. **Check for updates** opens this project's Releases page. To install an update, quit the app and replace it in Applications.
+## 🚀 Get started
+
+1. [Download the latest ZIP](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases/latest), unzip it and drag **SwiftNativeBrightness.app** into **Applications**. Release builds are signed with Developer ID and notarized by Apple.
+2. Open the app and click the brightness icon in the menu bar. Drag a slider to adjust that screen, or scroll over it for smaller changes.
+3. To use the brightness and volume keys, enable **SwiftNativeBrightness** in **System Settings → Privacy & Security → Accessibility**. Quit any other app that handles the same keys.
+
+## 🖥️ Choose which screen changes
+
+Keep your laptop bright for notes while you dim the monitor playing a movie. In **Settings → Keyboard**, choose whether the brightness keys follow your pointer, follow the active window or change every screen at once.
+
+Prefer to adjust everything together? Turn on **Sync brightness changes** in **Settings → General**. Changes on a built-in or Apple display will carry over to your other screens.
+
+<p align="center">
+  <a href=".github/readme/general.png"><img src=".github/readme/general.png" width="800" alt="General settings with launch at login, smooth transitions and brightness sync enabled, plus options for startup and wake."></a>
+</p>
+
+## 🌙 Make the menu yours
+
+In **Settings → Appearance**, give each display its own sliders, show only the screen with the menu, or use one set of controls for all displays. You can show percentages and resolutions, too.
+
+For evening reading, switch on **Dark Mode** and **Night Shift**, then drag **Night Shift Temperature** toward **More Warm**. The menu also offers **True Tone** where supported.
+
+<p align="center">
+  <a href=".github/readme/appearance.png"><img src=".github/readme/appearance.png" width="800" alt="Appearance settings showing the compact volume indicator, brightness, volume and contrast switches, and separate controls for each display."></a>
+</p>
+
+## 🔊 Choose your indicator style
+
+Open **Settings → Appearance → Indicator style** to preview both options. **Compact** shows the percentage in the top-right corner. **Classic** brings back the familiar macOS indicator with a segmented bar in the center of the screen.
+
+<p align="center">
+  <a href=".github/readme/indicator-styles.png"><img src=".github/readme/indicator-styles.png" width="840" alt="Volume at 75% in both previews. On the left, Compact shows a small bar and percentage at the top right. On the right, Classic shows a centered speaker with 12 of 16 segments filled."></a>
+</p>
+
+## 🎧 Give headphones their own volume limit
+
+Switch from speakers to headphones without having to remember to turn the volume down. In **Settings → Keyboard**, enable **Limit volume by output**, choose **Add Output…** and set a maximum for each device with adjustable macOS volume.
+
+<p align="center">
+  <a href=".github/readme/limits.png"><img src=".github/readme/limits.png" width="504" alt="Desktop speakers limited to 85% and the currently selected headphones limited to 65%."></a>
+</p>
+
+In this example, holding **Volume Up** stops at **65%** on headphones and **85%** on speakers. The app remembers each limit when you reconnect. While it’s running, it also brings the volume back down if you drag the Control Center slider past the limit.
+
+## ⌨️ Adjust in 1% steps
+
+Hold **Option + Shift** while pressing a brightness or volume key to switch temporarily between regular and fine steps. With fine steps and a 65% limit, three presses of **Volume Up** from 63% give you **64% → 65% → 65%**.
+
+<p align="center">
+  <a href=".github/readme/indicators.png"><img src=".github/readme/indicators.png" width="720" alt="Compact on-screen indicators for brightness at 68%, volume at 65% and mute."></a>
+</p>
+
+To use fine steps by default, open **Settings → Keyboard** and enable **Use fine OSD scale for volume** or **Use fine OSD scale for brightness and contrast**. Hardware with fixed steps may round to the nearest supported level within the limit.
+
+## 🔌 Will it work with my display?
+
+| Your setup | Available controls |
+| --- | --- |
+| Built-in or compatible Apple display | Native backlight brightness |
+| External monitor with DDC/CI | Hardware brightness, plus contrast and volume if the monitor supports them |
+| AirPlay, Sidecar, DisplayLink or a screen without hardware control | Software dimming |
 
 <details>
-  <summary>General settings (shown under the app's previous name)</summary>
-  <img src=".github/settings-general.png" width="840" alt="Settings window with a sidebar and general preferences">
+<summary><strong>🔧 My monitor doesn’t respond</strong></summary>
+
+Hardware control depends on the monitor and connection. Check that DDC/CI is enabled in the monitor’s own menu. If you use a dock, try connecting the display directly over USB-C.
+
+The built-in HDMI port on the 2018 Intel Mac mini, M1 Macs and the base M2 Mac mini does not support this app’s DDC control. DisplayLink docks and monitors that require a proprietary control protocol use software dimming.
+
+If the problem persists, **Settings → Diagnostics** lets you copy the latest 200 local events. Review them before [reporting an issue](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/issues/new/choose). An intermittent issue with the Night Shift temperature slider is under investigation.
+
 </details>
 
-## Choose a brightness and volume indicator
+<details>
+<summary><strong>🔄 How do I update?</strong></summary>
 
-Open **Settings → Appearance → Indicator style**. The preview updates as you switch styles. When SwiftNativeBrightness handles a brightness, volume or mute key, it shows one indicator in the selected style.
+Choose **Check for updates…** in the menu bar to open [Releases](https://github.com/Anywhere-Music-Player/SwiftNativeBrightness/releases). Download and unzip the latest build, quit the app and replace it in **Applications**.
 
-**Compact (top right)** shows the level as a percentage in a small panel.
+</details>
 
-<img src=".github/indicators/compact-settings.png" width="610" alt="Appearance settings with Compact (top right) selected and its 75% volume preview">
-
-**Classic (centered)** shows the familiar speaker or brightness symbol above a segmented bar.
-
-<img src=".github/indicators/classic-settings.png" width="610" alt="Appearance settings with Classic (centered) selected and its segmented volume preview">
-
-The compact panel uses the same position for volume, brightness and mute.
-
-<p>
-  <img src=".github/indicators/volume.png" width="200" alt="Volume at 91%">
-  <img src=".github/indicators/brightness.png" width="200" alt="Brightness at 63%">
-  <img src=".github/indicators/mute.png" width="200" alt="Muted at 0%">
-</p>
-
-## Set a volume limit for each output
-
-In **Settings → Keyboard**, turn on **Limit volume by output**, choose **Add Output…** and set a maximum for each device with adjustable macOS volume. The settings below give the D10s USB DAC a 91% limit and headphones a 65% limit. Switching outputs or reconnecting a device restores its own limit.
-
-<img src=".github/indicators/output-limits.png" width="615" alt="Output volume limits with the current D10s capped at 91%, headphones at 65%, and the Add Output button">
-
-With Accessibility access, holding **Volume Up** stops at the active output’s limit. If you move the Control Center slider above that limit while SwiftNativeBrightness is running, the app brings it back down. Click the minus button beside a device to remove its limit.
-
-## Adjust volume and brightness in 1% steps
-
-In **Settings → Keyboard**, turn on **Use fine OSD scale for volume**. Each press of a volume key changes the requested level by one percentage point, including on outputs with a limit. For example, starting at 89% with a 91% cap, three presses of **Volume Up** show **90% → 91% → 91%**. A DAC with discrete hardware levels applies the closest level it supports within the limit.
-
-**Use fine OSD scale for brightness and contrast** enables the same keyboard precision for display adjustments. Hold **Option + Shift** with a media key to temporarily switch between fine and regular steps.
-
-## Supported displays
-
-| Display | What you can control |
-| --- | --- |
-| Built-in and compatible Apple displays | Native backlight brightness. |
-| External monitors with DDC/CI | Hardware brightness and, when the monitor provides them, volume and contrast. |
-| AirPlay, Sidecar, DisplayLink and displays without hardware control | Software dimming. On supported hardware you can also combine backlight control and software dimming to go below the panel's minimum. |
-
-Hardware control depends on the monitor and the connection. The built-in HDMI port on the 2018 Intel Mac mini, M1 Macs and the base M2 Mac mini does not support this app's DDC control. Try a direct USB-C connection if available. DisplayLink docks and monitors that require a proprietary control protocol use software dimming.
-
-Dark Mode, Night Shift, Night Shift temperature and True Tone are available from the menu where macOS and the display support them. If a display stops responding, **Settings → Diagnostics** lets you copy the latest 200 local events. An intermittent Night Shift temperature slider freeze is still under investigation.
-
-## Build from source
+<details>
+<summary><strong>🛠️ Build from source and contribute</strong></summary>
 
 Clone this repository and open the Xcode project on a Mac.
 
@@ -84,7 +113,9 @@ Select the **SwiftNativeBrightness** scheme and your signing team. Xcode resolve
 
 See the [test instructions](Tests/README.md) for the display communication, Night Shift and settings checks, and the [release instructions](Scripts/README.md) for signing and packaging. Pull requests target `main`.
 
-## Credits
+</details>
+
+## 🙌 Credits
 
 SwiftNativeBrightness is developed independently by [Anywhere Music Player](https://github.com/Anywhere-Music-Player). Its display control code is based on [MonitorControl](https://github.com/MonitorControl/MonitorControl). The system appearance controls were adapted from [Crisp](https://github.com/didriksg/Crisp). The project continues the idea behind our earlier [NativeDisplayBrightness](https://github.com/Anywhere-Music-Player/NativeDisplayBrightness) app.
 
@@ -104,6 +135,6 @@ Thanks to the original MonitorControl team and contributors.
 - [@reitermarkus](https://github.com/reitermarkus) (for Intel DDC support)
 - [javierocasio](https://www.deviantart.com/javierocasio) (app icon background)
 
-## License
+## 📄 License
 
 SwiftNativeBrightness is available under the [MIT License](License.txt). UI code derived from Crisp retains its [MIT copyright notice](SwiftNativeBrightness/UI/Crisp-LICENSE.txt). Third-party dependencies retain their own licenses.
