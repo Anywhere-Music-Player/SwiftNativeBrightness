@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
      viewBox="0 0 256 256" role="img" aria-labelledby="title description">
   <title id="title">SwiftNativeBrightness</title>
-  <desc id="description">A white MacBook outline with a sun centered in its screen, on a blue gradient tile.</desc>
+  <desc id="description">A white MacBook with a Dynamic Island and a centered sun casts a soft shadow on a blue gradient tile.</desc>
   <defs>
     <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="128" y1="24" x2="128" y2="232">
       <stop stop-color="#0091F9"/>
@@ -9,6 +9,22 @@
       <stop offset=".74" stop-color="#0A6DED"/>
       <stop offset="1" stop-color="#1A63EA"/>
     </linearGradient>
+    <filter id="relief" filterUnits="userSpaceOnUse" x="14" y="45" width="228" height="190"
+            color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/>
+      <feOffset in="blur" dy="3.2" result="offset"/>
+      <feFlood flood-color="#002A83" flood-opacity=".36" result="shade"/>
+      <feComposite in="shade" in2="offset" operator="in" result="soft-shadow"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".42" result="edge"/>
+      <feOffset in="edge" dy=".9" result="rim"/>
+      <feFlood flood-color="#003894" flood-opacity=".36" result="lip"/>
+      <feComposite in="lip" in2="rim" operator="in" result="near-shadow"/>
+      <feMerge>
+        <feMergeNode in="soft-shadow"/>
+        <feMergeNode in="near-shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
   <path id="tile" fill="url(#blue)" d="
@@ -16,20 +32,22 @@
     c0 23-5 39-16.5 50.5S197 240 174 240H82c-23 0-38-4-49.5-15.5
     S16 197 16 174V82c0-23 5-39 16.5-50.5S59 16 82 16Z"/>
 
-  <g id="macbook" fill="white" transform="translate(128 128) scale(1.133) translate(-128 -128)">
-    <path fill-rule="evenodd" d="
-      M64 79h128a11 11 0 0 1 11 11v80.5h10.5c2.1 0 3.5 1.8 2.8 3.8
-      -1.6 5.2-7 8.7-14.8 8.7h-147c-7.8 0-13.2-3.5-14.8-8.7
-      -.7-2 .7-3.8 2.8-3.8H53V90a11 11 0 0 1 11-11Z
-      M65 87.5a3.5 3.5 0 0 0-3.5 3.5v74a3.5 3.5 0 0 0 3.5 3.5h126
-      a3.5 3.5 0 0 0 3.5-3.5V91a3.5 3.5 0 0 0-3.5-3.5Z
-      M116 173.3h24c-.8 2.3-2.9 3.7-5.4 3.7h-13.2c-2.5 0-4.6-1.4-5.4-3.7Z"/>
-  </g>
-  <g id="brightness" transform="translate(128 128)" fill="none" stroke="white"
-     stroke-width="5.5" stroke-linecap="round">
-    <circle r="12"/>
-    <path d="M0-22v-5 M0 22v5 M-22 0h-5 M22 0h5
-             M-15.56-15.56l-3.54-3.54 M15.56 15.56l3.54 3.54
-             M-15.56 15.56l-3.54 3.54 M15.56-15.56l3.54-3.54"/>
+  <g id="pictogram" filter="url(#relief)">
+    <g id="notebook" fill="#fff">
+      <path id="frame-and-base" fill-rule="evenodd" d="
+        M34.5 189V85Q34.5 65 54.5 65H201.5Q221.5 65 221.5 85V189
+        H228.5Q232 189 230.7 192.5Q227.6 202.5 212.5 202.5H43.5
+        Q28.4 202.5 25.3 192.5Q24 189 27.5 189Z
+        M42.5 183H213.5V85Q213.5 73 201.5 73H54.5Q42.5 73 42.5 85Z
+        M110 190H146Q144.5 195.5 138 195.5H118Q111.5 195.5 110 190Z"/>
+      <rect id="camera" x="117" y="79.5" width="22" height="6.5" rx="3.25"/>
+    </g>
+    <g id="brightness" transform="translate(128 128)" fill="none"
+       stroke="white" stroke-width="5.5" stroke-linecap="round">
+      <circle r="12"/>
+      <path d="M0-22v-5 M0 22v5 M-22 0h-5 M22 0h5
+               M-15.56-15.56l-3.54-3.54 M15.56 15.56l3.54 3.54
+               M-15.56 15.56l-3.54 3.54 M15.56-15.56l3.54-3.54"/>
+    </g>
   </g>
 </svg>
