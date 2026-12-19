@@ -13,7 +13,7 @@ struct AboutSettingsView: View {
       Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 112, height: 112)
       Text("about.name").font(.largeTitle.bold())
       Text(self.version).foregroundStyle(.secondary).textSelection(.enabled)
-      Text("Anywhere Music Player")
+      Text(verbatim: "Volodymyr Klymenko")
       HStack {
         Button("about.updates") { app.checkForUpdates(nil) }
         Link("about.issue", destination: AppDelegate.projectURL.appendingPathComponent("issues/new/choose"))

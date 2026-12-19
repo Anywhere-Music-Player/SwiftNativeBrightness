@@ -319,28 +319,6 @@
       },
       "comment": "Shown in the alert dialog"
     },
-    "Anywhere Music Player": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anywhere Music Player"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anywhere Music Player"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anywhere Music Player"
-          }
-        }
-      }
-    },
     "App menu": {
       "localizations": {
         "cs": {
