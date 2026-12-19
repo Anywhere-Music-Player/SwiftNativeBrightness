@@ -32,7 +32,7 @@
     c0 23-5 39-16.5 50.5S197 240 174 240H82c-23 0-38-4-49.5-15.5
     S16 197 16 174V82c0-23 5-39 16.5-50.5S59 16 82 16Z"/>
 
-  <g id="pictogram" filter="url(#relief)">
+  <g id="pictogram" transform="translate(0 -5.75)" filter="url(#relief)">
     <g id="notebook" fill="#fff">
       <path id="frame-and-base" fill-rule="evenodd" d="
         M34.5 189V85Q34.5 65 54.5 65H201.5Q221.5 65 221.5 85V189

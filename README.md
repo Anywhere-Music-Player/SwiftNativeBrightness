@@ -101,13 +101,16 @@ Choose **Check for updates…** in the menu bar to open [Releases](https://githu
 <details>
 <summary><strong>🛠️ Build from source and contribute</strong></summary>
 
-Clone this repository and open the Xcode project on a Mac.
+Clone this repository on a Mac and install librsvg for the app icon.
 
 ```sh
 git clone https://github.com/Anywhere-Music-Player/SwiftNativeBrightness.git
 cd SwiftNativeBrightness
+brew install librsvg
 open SwiftNativeBrightness.xcodeproj
 ```
+
+Edit [SwiftNativeBrightness.svg](SwiftNativeBrightness.svg) to change the icon in this README and the app. Xcode uses `rsvg-convert` to generate the macOS icon sizes in Derived Data during the build.
 
 Select the **SwiftNativeBrightness** scheme and your signing team. Xcode resolves the Swift packages. The app target uses AppKit and SwiftUI and requires macOS 14 or later. The build scripts use [SwiftLint](https://github.com/realm/SwiftLint), [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) and [BartyCrouch](https://github.com/Flinesoft/BartyCrouch).
 
