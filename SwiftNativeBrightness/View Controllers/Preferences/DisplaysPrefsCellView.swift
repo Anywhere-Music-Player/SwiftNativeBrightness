@@ -23,8 +23,6 @@ class DisplaysPrefsCellView: NSTableCellView {
   @IBOutlet var pollingCount: NSTextFieldCell!
   @IBOutlet var enableMuteButton: NSButton!
 
-  @IBOutlet var combinedBrightnessSwitchingPoint: NSSlider!
-
   @IBOutlet var audioDeviceNameOverride: NSTextField!
   @IBOutlet var updateWithCurrentAudioName: NSButton!
 
@@ -140,18 +138,20 @@ class DisplaysPrefsCellView: NSTableCellView {
   }
 
   @IBAction func ddcButtonToggled(_ sender: NSButton) {
-    if let display = display {
+    if let display = display as? OtherDisplay {
       switch sender.state {
       case .off:
         display.savePref(true, key: .forceSw)
+        display.savePref(Float(1), for: .brightness)
       case .on:
-        _ = display.setDirectBrightness(1)
+        if display.isSw() {
+          _ = display.setDirectBrightness(1)
+        }
         display.savePref(false, key: .forceSw)
+        _ = display.setDirectBrightness(1)
       default:
-        break
+        return
       }
-      _ = display.setSwBrightness(1)
-      _ = display.setDirectBrightness(1)
       let displayInfo = DisplaysPrefsViewController.getDisplayInfo(display: display)
       self.controlMethod.stringValue = displayInfo.controlMethod
       self.controlMethod.controlView?.toolTip = displayInfo.controlStatus
@@ -191,8 +191,9 @@ class DisplaysPrefsCellView: NSTableCellView {
 
   @IBAction func avoidGamma(_ sender: NSButton) {
     if let display = display as? OtherDisplay {
-      _ = display.setSwBrightness(1)
-      _ = display.setDirectBrightness(1)
+      if display.isSw() {
+        _ = display.setDirectBrightness(1)
+      }
       switch sender.state {
       case .on:
         display.savePref(true, key: .avoidGamma)
@@ -215,12 +216,6 @@ class DisplaysPrefsCellView: NSTableCellView {
     default: command = Command.brightness
     }
     return command
-  }
-
-  @IBAction func combinedBrightnessSwitchingPoint(_ sender: NSSlider) {
-    if let display = display as? OtherDisplay {
-      display.savePref(Int(sender.intValue), key: .combinedBrightnessSwitchingPoint)
-    }
   }
 
   @IBAction func audioDeviceNameOverride(_ sender: NSTextField) {
@@ -250,7 +245,6 @@ class DisplaysPrefsCellView: NSTableCellView {
         break
       }
       _ = display.setDirectBrightness(1)
-      _ = display.setSwBrightness(1)
     }
     app.configure()
   }
@@ -362,8 +356,6 @@ class DisplaysPrefsCellView: NSTableCellView {
         self.pollingModeValueChanged(self.pollingModeMenu)
         self.longerDelayButton.state = .off
         self.longerDelayButtonToggled(self.longerDelayButton)
-        self.combinedBrightnessSwitchingPoint.intValue = 0
-        self.combinedBrightnessSwitchingPoint(self.combinedBrightnessSwitchingPoint)
         self.audioDeviceNameOverride.stringValue = ""
         self.audioDeviceNameOverride(self.audioDeviceNameOverride)
 

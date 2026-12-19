@@ -106,8 +106,7 @@ struct GeneralSettingsView: View {
       }
 
       Section("Brightness") {
-        SettingsToggle("Combine hardware and software dimming", description: "Continue dimming with software below the display's minimum hardware brightness.", isOn: self.preferences.boolean(.disableCombinedBrightness, inverted: true))
-        SettingsToggle("Allow zero brightness", description: "Allow software or combined dimming to make the screen completely dark.", isOn: self.preferences.boolean(.allowZeroSwBrightness))
+        SettingsToggle("Allow zero brightness", description: "Allow software dimming to make the screen completely dark.", isOn: self.preferences.boolean(.allowZeroSwBrightness))
         SettingsToggle("Smooth brightness transitions", description: "Gradually transition between brightness levels.", isOn: self.preferences.boolean(.disableSmoothBrightness, inverted: true))
         SettingsToggle("Sync brightness changes", description: "Sync changes from built-in and Apple displays to other displays.", isOn: self.preferences.boolean(.enableBrightnessSync))
       }

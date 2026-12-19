@@ -188,15 +188,33 @@ class DisplayManager {
     }
   }
 
-  func setupOtherDisplays(firstrun: Bool = false) {
+  func setupOtherDisplays() {
     for otherDisplay in self.getOtherDisplays() {
       for command in [Command.audioSpeakerVolume, Command.contrast] where !otherDisplay.readPrefAsBool(key: .unavailableDDC, for: command) && !otherDisplay.isSw() {
-        otherDisplay.setupCurrentAndMaxValues(command: command, firstrun: firstrun)
+        otherDisplay.setupCurrentAndMaxValues(command: command)
       }
       if (!otherDisplay.isSw() && !otherDisplay.readPrefAsBool(key: .unavailableDDC, for: .brightness)) || otherDisplay.isSw() {
-        otherDisplay.setupCurrentAndMaxValues(command: .brightness, firstrun: firstrun)
+        otherDisplay.setupCurrentAndMaxValues(command: .brightness)
         otherDisplay.brightnessSyncSourceValue = otherDisplay.readPrefAsFloat(for: .brightness)
       }
+    }
+  }
+
+  func prepareDisplayBrightness() {
+    for display in self.displays {
+      let usesSoftware = (display as? OtherDisplay)?.isSw()
+      SettingsBuildCompatibility.migrateBrightness(in: prefs, displayID: display.prefsId, usesDDC: usesSoftware == false)
+      if usesSoftware == true {
+        display.swUpdateDefaultGammaTable()
+      }
+      if usesSoftware == true, !display.isDummy, display.isVirtual || display.readPrefAsBool(key: .avoidGamma) {
+        _ = self.updateShade(displayID: display.identifier)
+      } else {
+        _ = self.destroyShade(displayID: display.identifier)
+      }
+      let brightness = display.getBrightness()
+      display.smoothBrightnessTransient = brightness
+      display.brightnessSyncSourceValue = brightness
     }
   }
 
@@ -359,40 +377,30 @@ class DisplayManager {
     }
   }
 
-  func resetSwBrightnessForAllDisplays(prefsOnly: Bool = false, noPrefSave: Bool = false, async: Bool = false) {
-    for otherDisplay in self.getOtherDisplays() {
-      if !prefsOnly {
-        _ = otherDisplay.setSwBrightness(1, smooth: async, noPrefSave: noPrefSave)
-        if !noPrefSave {
-          otherDisplay.smoothBrightnessTransient = 1
-        }
-      } else if !noPrefSave {
-        otherDisplay.savePref(1, key: .SwBrightness)
-        otherDisplay.smoothBrightnessTransient = 1
+  func resetSwBrightnessForAllDisplays(prefsOnly: Bool = false, noPrefSave: Bool = false) {
+    for display in self.getOtherDisplays() where display.isSw() {
+      if prefsOnly {
+        display.savePref(1, key: .SwBrightness)
+      } else {
+        _ = display.setSwBrightness(1, noPrefSave: noPrefSave)
       }
-      if otherDisplay.isSw(), !noPrefSave {
-        otherDisplay.savePref(1, for: .brightness)
+      if !noPrefSave {
+        display.smoothBrightnessTransient = 1
+        display.savePref(1, for: .brightness)
       }
     }
   }
 
   func restoreSwBrightnessForAllDisplays(async: Bool = false) {
-    for otherDisplay in self.getOtherDisplays() {
-      if (otherDisplay.readPrefAsFloat(for: .brightness) == 0 && !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue)) || (otherDisplay.readPrefAsFloat(for: .brightness) < otherDisplay.combinedBrightnessSwitchingValue() && !prefs.bool(forKey: PrefKey.separateCombinedScale.rawValue) && !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue)) || otherDisplay.isSw() {
-        let savedPrefValue = otherDisplay.readPrefAsFloat(key: .SwBrightness)
-        if otherDisplay.getSwBrightness() != savedPrefValue {
-          OSDUtils.popEmptyOsd(displayID: otherDisplay.identifier, command: Command.brightness) // This will give the user a hint why is the brightness suddenly changes.
-        }
-        otherDisplay.savePref(otherDisplay.getSwBrightness(), key: .SwBrightness)
-        os_log("Restoring sw brightness to %{public}@ on other display %{public}@", type: .info, String(savedPrefValue), String(otherDisplay.identifier))
-        _ = otherDisplay.setSwBrightness(savedPrefValue, smooth: async)
-        if otherDisplay.isSw(), let slider = otherDisplay.sliderHandler[.brightness] {
-          os_log("Restoring sw slider to %{public}@ for other display %{public}@", type: .info, String(savedPrefValue), String(otherDisplay.identifier))
-          slider.setValue(savedPrefValue, displayID: otherDisplay.identifier)
-        }
-      } else {
-        _ = otherDisplay.setSwBrightness(1)
+    for display in self.getOtherDisplays() where display.isSw() {
+      let savedValue = display.readPrefAsFloat(key: .SwBrightness)
+      let currentValue = display.getSwBrightness()
+      if currentValue != savedValue {
+        OSDUtils.popEmptyOsd(displayID: display.identifier, command: .brightness)
       }
+      display.savePref(currentValue, key: .SwBrightness)
+      _ = display.setSwBrightness(savedValue, smooth: async)
+      display.sliderHandler[.brightness]?.setValue(savedValue, displayID: display.identifier)
     }
   }
 

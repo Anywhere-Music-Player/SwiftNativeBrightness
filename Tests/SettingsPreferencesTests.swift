@@ -18,26 +18,50 @@ final class SettingsPreferencesTests: XCTestCase {
   }
 
   func testExistingValuesAndInvertedPreferencesArePreserved() {
-    self.defaults.set(true, forKey: PrefKey.disableCombinedBrightness.rawValue)
+    self.defaults.set(true, forKey: PrefKey.disableSmoothBrightness.rawValue)
     self.defaults.set(false, forKey: PrefKey.showSystemControls.rawValue)
     self.defaults.register(defaults: [PrefKey.showSystemControls.rawValue: true])
     let model = SettingsPreferences(defaults: self.defaults)
-    XCTAssertFalse(model.boolean(.disableCombinedBrightness, inverted: true).wrappedValue)
+    XCTAssertFalse(model.boolean(.disableSmoothBrightness, inverted: true).wrappedValue)
     XCTAssertFalse(model.boolean(.showSystemControls).wrappedValue)
-    model.boolean(.disableCombinedBrightness, inverted: true).wrappedValue = true
-    XCTAssertFalse(self.defaults.bool(forKey: PrefKey.disableCombinedBrightness.rawValue))
+    model.boolean(.disableSmoothBrightness, inverted: true).wrappedValue = true
+    XCTAssertFalse(self.defaults.bool(forKey: PrefKey.disableSmoothBrightness.rawValue))
   }
 
-  func testHardwareResetHappensBeforePreferenceChangesAndReconfigureAfter() {
-    var events: [String] = []
-    let model = SettingsPreferences(defaults: self.defaults, beforeChange: { key in
-      events.append("before:\(self.defaults.bool(forKey: key.rawValue))")
-    }, afterChange: { key in
-      events.append("after:\(self.defaults.bool(forKey: key.rawValue))")
+  func testBooleanRunsItsEffectOnceAfterStoringTheNewValue() {
+    var storedValues: [Bool] = []
+    let model = SettingsPreferences(defaults: self.defaults, afterChange: { key in
+      storedValues.append(self.defaults.bool(forKey: key.rawValue))
     })
-    model.boolean(.disableCombinedBrightness).wrappedValue = true
-    model.boolean(.disableCombinedBrightness).wrappedValue = true
-    XCTAssertEqual(events, ["before:false", "after:true"])
+    model.boolean(.allowZeroSwBrightness).wrappedValue = true
+    model.boolean(.allowZeroSwBrightness).wrappedValue = true
+    XCTAssertEqual(storedValues, [true])
+  }
+
+  func testMigratesSavedBacklightLevelOnceBeforeRestore() {
+    let display = "(Test@1)"
+    let brightness = PrefKey.brightness.rawValue + display
+    self.defaults.set(100, forKey: "maxDDC16" + display)
+    self.defaults.set(4, forKey: "combinedBrightnessSwitchingPoint" + display)
+    self.defaults.set(0.875, forKey: "value16" + display)
+    SettingsBuildCompatibility.migrateBrightness(in: self.defaults, displayID: display, usesDDC: true)
+    XCTAssertEqual(self.defaults.float(forKey: brightness), 0.5)
+    XCTAssertNil(self.defaults.object(forKey: "value16" + display))
+    SettingsBuildCompatibility.migrateBrightness(in: self.defaults, displayID: display, usesDDC: true)
+    XCTAssertEqual(self.defaults.float(forKey: brightness), 0.5)
+  }
+
+  func testMigrationPreservesHardwareMinimumAndIndependentBrightnessLevels() {
+    let display = "(Test@1)"
+    let brightness = PrefKey.brightness.rawValue + display
+    self.defaults.set(100, forKey: "maxDDC16" + display)
+    for (usesDDC, previouslyHardwareOnly, expected) in [(true, false, 0.0), (false, false, 0.25), (true, true, 0.25)] {
+      self.defaults.removeObject(forKey: brightness)
+      self.defaults.set(0.25, forKey: "value16" + display)
+      self.defaults.set(previouslyHardwareOnly, forKey: "disableCombinedBrightness")
+      SettingsBuildCompatibility.migrateBrightness(in: self.defaults, displayID: display, usesDDC: usesDDC)
+      XCTAssertEqual(self.defaults.double(forKey: brightness), expected)
+    }
   }
 
   func testPickerUsesExistingEnumValuesWithoutRepeatedEffects() {
@@ -74,7 +98,7 @@ final class SettingsPreferencesTests: XCTestCase {
     changed.isInverted = true
     let observation = model.objectWillChange.prefix(1).sink { changed.fulfill() }
     for value in 0 ..< 20 {
-      self.defaults.set(Float(value) / 20, forKey: "value16(TestDisplay@1)")
+      self.defaults.set(Float(value) / 20, forKey: "brightness(TestDisplay@1)")
       self.defaults.set(Float(value) / 20, forKey: "SwBrightness(TestDisplay@1)")
     }
     self.wait(for: [changed], timeout: 0.2)

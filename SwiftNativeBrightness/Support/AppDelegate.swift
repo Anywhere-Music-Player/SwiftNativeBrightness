@@ -206,15 +206,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     DisplayManager.shared.configureDisplays()
     DisplayManager.shared.addDisplayCounterSuffixes()
     DisplayManager.shared.updateArm64AVServices()
+    DisplayManager.shared.prepareDisplayBrightness()
     if firstrun && prefs.integer(forKey: PrefKey.startupAction.rawValue) != StartupAction.write.rawValue {
       DisplayManager.shared.resetSwBrightnessForAllDisplays(prefsOnly: true)
     }
-    DisplayManager.shared.setupOtherDisplays(firstrun: firstrun)
+    DisplayManager.shared.setupOtherDisplays()
     self.updateMenusAndKeys()
     if !firstrun || prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.write.rawValue {
-      if !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue) {
-        DisplayManager.shared.restoreSwBrightnessForAllDisplays(async: !prefs.bool(forKey: PrefKey.disableSmoothBrightness.rawValue))
-      }
+      DisplayManager.shared.restoreSwBrightnessForAllDisplays(async: !prefs.bool(forKey: PrefKey.disableSmoothBrightness.rawValue))
     }
     displaysPrefsVc?.loadDisplayList()
     self.job(start: true)
@@ -343,9 +342,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
   func settingsReset() {
     os_log("Resetting all settings.")
-    if !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue) {
-      DisplayManager.shared.resetSwBrightnessForAllDisplays(async: false)
-    }
+    DisplayManager.shared.resetSwBrightnessForAllDisplays()
     if let bundleID = Bundle.main.bundleIdentifier {
       prefs.removePersistentDomain(forName: bundleID)
     }

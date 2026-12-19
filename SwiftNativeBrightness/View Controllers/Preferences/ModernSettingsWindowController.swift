@@ -10,26 +10,15 @@ final class ModernSettingsWindowController: NSWindowController {
   init() {
     let preferences = SettingsPreferences(
       defaults: prefs,
-      beforeChange: { key in
-        if key == .disableCombinedBrightness {
-          for display in DisplayManager.shared.getDdcCapableDisplays() where !display.isSw() {
-            _ = display.setDirectBrightness(1)
-          }
-          DisplayManager.shared.resetSwBrightnessForAllDisplays(async: false)
-        }
-      },
       afterChange: { key in
         switch key {
         case .indicatorStyle:
           OSDUtils.dismissIndicator()
-        case .disableCombinedBrightness:
-          app.configure()
         case .allowZeroSwBrightness:
-          for display in DisplayManager.shared.getOtherDisplays() {
+          for display in DisplayManager.shared.getOtherDisplays() where display.isSw() {
             _ = display.setDirectBrightness(1)
-            _ = display.setSwBrightness(1)
+            display.sliderHandler[.brightness]?.setValue(1, displayID: display.identifier)
           }
-          app.configure()
         case .disableSmoothBrightness, .enableBrightnessSync, .startupAction:
           break
         default:

@@ -33,51 +33,9 @@ class OtherDisplay: Display {
     }
   }
 
-  func processCurrentDDCValue(isReadFromDisplay: Bool, command: Command, firstrun: Bool, currentDDCValue: UInt16) {
-    if isReadFromDisplay {
-      var currentValue = self.convDDCToValue(for: command, from: currentDDCValue)
-      if !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue), command == .brightness {
-        os_log("- Combined brightness mapping on DDC data.", type: .info)
-        if currentValue > 0 {
-          currentValue = self.combinedBrightnessSwitchingValue() + currentValue * (1 - self.combinedBrightnessSwitchingValue())
-        } else if currentValue == 0, firstrun, prefs.integer(forKey: PrefKey.startupAction.rawValue) != StartupAction.write.rawValue {
-          currentValue = self.combinedBrightnessSwitchingValue()
-        } else if self.prefExists(for: command), self.readPrefAsFloat(for: command) <= self.combinedBrightnessSwitchingValue() {
-          currentValue = self.readPrefAsFloat(for: command)
-        } else {
-          currentValue = self.combinedBrightnessSwitchingValue()
-        }
-      }
-      self.savePref(currentValue, for: command)
-      if command == .brightness {
-        self.smoothBrightnessTransient = currentValue
-      }
-    } else {
-      var currentValue: Float = self.readPrefAsFloat(for: command)
-      if !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue), command == .brightness {
-        os_log("- Combined brightness mapping on saved data.", type: .info)
-        if !self.prefExists(for: command) {
-          currentValue = self.combinedBrightnessSwitchingValue() + self.convDDCToValue(for: command, from: currentDDCValue) * (1 - self.combinedBrightnessSwitchingValue())
-        } else if firstrun, currentValue < self.combinedBrightnessSwitchingValue(), prefs.integer(forKey: PrefKey.startupAction.rawValue) != StartupAction.write.rawValue {
-          currentValue = self.combinedBrightnessSwitchingValue()
-        }
-      } else {
-        currentValue = self.prefExists(for: command) ? self.readPrefAsFloat(for: command) : self.convDDCToValue(for: command, from: currentDDCValue)
-      }
-      self.savePref(currentValue, for: command)
-      if command == .brightness {
-        self.smoothBrightnessTransient = currentValue
-      }
-    }
-  }
-
-  func getDDCValueFromPrefs(_ command: Command) -> UInt16 {
-    self.convValueToDDC(for: command, from: (!prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue) && command == .brightness) ? max(0, self.readPrefAsFloat(for: command) - self.combinedBrightnessSwitchingValue()) * (1 / (1 - self.combinedBrightnessSwitchingValue())) : self.readPrefAsFloat(for: command))
-  }
-
   func restoreDDCSettingsToDisplay(command: Command) {
     if !self.smoothBrightnessRunning, !self.isSw(), !self.readPrefAsBool(key: .unavailableDDC, for: command), self.readPrefAsBool(key: .isTouched, for: command), prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.write.rawValue, !app.safeMode {
-      let restoreValue = self.getDDCValueFromPrefs(command)
+      let restoreValue = self.convValueToDDC(for: command, from: self.readPrefAsFloat(for: command))
       os_log("Restoring %{public}@ DDC value %{public}@ for %{public}@", type: .info, String(reflecting: command), String(restoreValue), self.name)
       self.writeDDCValues(command: command, value: restoreValue)
       if command == .audioSpeakerVolume, self.readPrefAsBool(key: .enableMuteUnmute) {
@@ -88,7 +46,7 @@ class OtherDisplay: Display {
     }
   }
 
-  func setupCurrentAndMaxValues(command: Command, firstrun: Bool = false) {
+  func setupCurrentAndMaxValues(command: Command) {
     var ddcValues: (UInt16, UInt16)?
     var maxDDCValue = UInt16(DDC_MAX_DETECT_LIMIT)
     let previousMaximum = self.readPrefAsInt(key: .maxDDC, for: command)
@@ -128,11 +86,16 @@ class OtherDisplay: Display {
       )
       // Normalize only after installing the newly read range, never with a stale maximum.
       self.savePref(maximum, key: .maxDDC, for: command)
-      if ddcValues != nil {
-        self.processCurrentDDCValue(isReadFromDisplay: true, command: command, firstrun: firstrun, currentDDCValue: currentDDCValue)
+      let currentValue: Float
+      if ddcValues == nil, self.prefExists(for: command) {
+        currentValue = self.readPrefAsFloat(for: command)
+        currentDDCValue = self.convValueToDDC(for: command, from: currentValue)
       } else {
-        self.processCurrentDDCValue(isReadFromDisplay: false, command: command, firstrun: firstrun, currentDDCValue: currentDDCValue)
-        currentDDCValue = self.getDDCValueFromPrefs(command)
+        currentValue = self.convDDCToValue(for: command, from: currentDDCValue)
+      }
+      self.savePref(currentValue, for: command)
+      if command == .brightness {
+        self.smoothBrightnessTransient = currentValue
       }
       os_log("- Current DDC value: %{public}@", type: .info, String(currentDDCValue))
       os_log("- Minimum DDC value: %{public}@ (overrides 0)", type: .info, String(self.readPrefAsInt(key: .minDDCOverride, for: command)))
@@ -277,37 +240,6 @@ class OtherDisplay: Display {
     }
   }
 
-  let swAfterOsdAnimationSemaphore = DispatchSemaphore(value: 1)
-  var lastAnimationStartedTime: CFTimeInterval = CACurrentMediaTime()
-  func doSwAfterOsdAnimation() {
-    self.lastAnimationStartedTime = CACurrentMediaTime()
-    DispatchQueue.global(qos: .userInteractive).async {
-      self.swAfterOsdAnimationSemaphore.wait()
-      guard CACurrentMediaTime() < self.lastAnimationStartedTime + 0.05 else {
-        self.swAfterOsdAnimationSemaphore.signal()
-        return
-      }
-      for value: Int in stride(from: 1, to: 6, by: 1) {
-        guard self.readPrefAsFloat(for: .brightness) <= self.combinedBrightnessSwitchingValue() else {
-          self.swAfterOsdAnimationSemaphore.signal()
-          return
-        }
-        OSDUtils.showOsd(displayID: self.identifier, command: .brightness, value: Float(value), maxValue: 100, roundChiclet: false)
-        Thread.sleep(forTimeInterval: Double(value * 2) / 300)
-      }
-      for value: Int in stride(from: 5, to: 0, by: -1) {
-        guard self.readPrefAsFloat(for: .brightness) <= self.combinedBrightnessSwitchingValue() else {
-          self.swAfterOsdAnimationSemaphore.signal()
-          return
-        }
-        OSDUtils.showOsd(displayID: self.identifier, command: .brightness, value: Float(value), maxValue: 100, roundChiclet: false)
-        Thread.sleep(forTimeInterval: Double(value * 2) / 300)
-      }
-      OSDUtils.showOsd(displayID: self.identifier, command: .brightness, value: 0, roundChiclet: true)
-      self.swAfterOsdAnimationSemaphore.signal()
-    }
-  }
-
   override func stepBrightness(isUp: Bool, isSmallIncrement: Bool) {
     if self.isSw() {
       super.stepBrightness(isUp: isUp, isSmallIncrement: isSmallIncrement)
@@ -317,20 +249,9 @@ class OtherDisplay: Display {
       return
     }
     let currentValue = self.readPrefAsFloat(for: .brightness)
-    var osdValue: Float = 1
-    if !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue), prefs.bool(forKey: PrefKey.separateCombinedScale.rawValue) {
-      osdValue = self.calcNewValue(currentValue: currentValue, isUp: isUp, isSmallIncrement: isSmallIncrement, half: true)
-      _ = self.setBrightness(osdValue)
-      if osdValue > self.combinedBrightnessSwitchingValue() {
-        OSDUtils.showOsd(displayID: self.identifier, command: .brightness, value: osdValue - self.combinedBrightnessSwitchingValue(), maxValue: self.combinedBrightnessSwitchingValue(), roundChiclet: !isSmallIncrement)
-      } else {
-        self.doSwAfterOsdAnimation()
-      }
-    } else {
-      osdValue = self.calcNewValue(currentValue: currentValue, isUp: isUp, isSmallIncrement: isSmallIncrement)
-      _ = self.setBrightness(osdValue)
-      OSDUtils.showOsd(displayID: self.identifier, command: .brightness, value: osdValue, roundChiclet: !isSmallIncrement)
-    }
+    let osdValue = self.calcNewValue(currentValue: currentValue, isUp: isUp, isSmallIncrement: isSmallIncrement)
+    _ = self.setBrightness(osdValue)
+    OSDUtils.showOsd(displayID: self.identifier, command: .brightness, value: osdValue, roundChiclet: !isSmallIncrement)
     if let slider = self.sliderHandler[.brightness] {
       slider.setValue(osdValue, displayID: self.identifier)
       self.brightnessSyncSourceValue = osdValue
@@ -338,36 +259,21 @@ class OtherDisplay: Display {
   }
 
   override func setBrightness(_ to: Float = -1, slow: Bool = false) -> Bool {
-    self.checkGammaInterference()
+    if self.isSw() {
+      self.checkGammaInterference()
+    }
     return super.setBrightness(to, slow: slow)
   }
 
   override func setDirectBrightness(_ to: Float, transient: Bool = false) -> Bool {
+    if self.isSw() {
+      return super.setDirectBrightness(to, transient: transient)
+    }
     let value = max(min(to, 1), 0)
-    if !self.isSw() {
-      if !prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue) {
-        var brightnessValue: Float = 0
-        var brightnessSwValue: Float = 1
-        if value >= self.combinedBrightnessSwitchingValue() {
-          brightnessValue = (value - self.combinedBrightnessSwitchingValue()) * (1 / (1 - self.combinedBrightnessSwitchingValue()))
-          brightnessSwValue = 1
-        } else {
-          brightnessValue = 0
-          brightnessSwValue = (value / self.combinedBrightnessSwitchingValue())
-        }
-        self.writeDDCValues(command: .brightness, value: self.convValueToDDC(for: .brightness, from: brightnessValue))
-        if self.readPrefAsFloat(key: .SwBrightness) != brightnessSwValue {
-          _ = self.setSwBrightness(brightnessSwValue)
-        }
-      } else {
-        self.writeDDCValues(command: .brightness, value: self.convValueToDDC(for: .brightness, from: value))
-      }
-      if !transient {
-        self.savePref(value, for: .brightness)
-        self.smoothBrightnessTransient = value
-      }
-    } else {
-      _ = super.setDirectBrightness(to, transient: transient)
+    self.writeDDCValues(command: .brightness, value: self.convValueToDDC(for: .brightness, from: value))
+    if !transient {
+      self.savePref(value, for: .brightness)
+      self.smoothBrightnessTransient = value
     }
     return true
   }
@@ -465,12 +371,12 @@ class OtherDisplay: Display {
     return values
   }
 
-  func calcNewValue(currentValue: Float, isUp: Bool, isSmallIncrement: Bool, half: Bool = false) -> Float {
+  func calcNewValue(currentValue: Float, isUp: Bool, isSmallIncrement: Bool) -> Float {
     let nextValue: Float
     if isSmallIncrement {
       nextValue = KeyboardStep.nextPercent(from: currentValue, up: isUp)
     } else {
-      let osdChicletFromValue = OSDUtils.chiclet(fromValue: currentValue, maxValue: 1, half: half)
+      let osdChicletFromValue = OSDUtils.chiclet(fromValue: currentValue, maxValue: 1)
       let distance = OSDUtils.getDistance(fromNearestChiclet: osdChicletFromValue)
       var nextFilledChiclet = isUp ? ceil(osdChicletFromValue) : floor(osdChicletFromValue)
       let distanceThreshold: Float = 0.25 // 25% of the distance between the edges of an osd box
@@ -481,7 +387,7 @@ class OtherDisplay: Display {
       } else if isUp, distance > (1 - distanceThreshold) {
         nextFilledChiclet += 1
       }
-      nextValue = OSDUtils.value(fromChiclet: nextFilledChiclet, maxValue: 1, half: half)
+      nextValue = OSDUtils.value(fromChiclet: nextFilledChiclet, maxValue: 1)
     }
     return max(0, min(1, nextValue))
   }
@@ -525,9 +431,5 @@ class OtherDisplay: Display {
       value = 1 - value
     }
     return max(min(value, 1), 0)
-  }
-
-  func combinedBrightnessSwitchingValue() -> Float {
-    Float(self.readPrefAsInt(key: .combinedBrightnessSwitchingPoint) + 8) / 16
   }
 }

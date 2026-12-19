@@ -20,7 +20,6 @@ class KeyboardPrefsViewController: NSViewController {
   @IBOutlet var multiKeyboardVolume: NSPopUpButton!
   @IBOutlet var useFineScale: NSButton!
   @IBOutlet var useFineScaleVolume: NSButton!
-  @IBOutlet var separateCombinedScale: NSButton!
 
   @IBOutlet var rowKeyboardBrightnessPopUp: NSGridRow!
   @IBOutlet var rowKeyboardBrightnessText: NSGridRow!
@@ -63,11 +62,9 @@ class KeyboardPrefsViewController: NSViewController {
     if self.keyboardBrightness.selectedTag() == KeyboardBrightness.disabled.rawValue {
       self.multiKeyboardBrightness.isEnabled = false
       self.useFineScale.isEnabled = false
-      self.separateCombinedScale.isEnabled = false
     } else {
       self.multiKeyboardBrightness.isEnabled = true
       self.useFineScale.isEnabled = true
-      self.separateCombinedScale.isEnabled = true
     }
 
     if [KeyboardVolume.custom.rawValue, KeyboardVolume.both.rawValue].contains(self.keyboardVolume.selectedTag()) {
@@ -156,7 +153,6 @@ class KeyboardPrefsViewController: NSViewController {
     self.multiKeyboardVolume.selectItem(withTag: prefs.integer(forKey: PrefKey.multiKeyboardVolume.rawValue))
     self.useFineScale.state = prefs.bool(forKey: PrefKey.useFineScaleBrightness.rawValue) ? .on : .off
     self.useFineScaleVolume.state = prefs.bool(forKey: PrefKey.useFineScaleVolume.rawValue) ? .on : .off
-    self.separateCombinedScale.state = prefs.bool(forKey: PrefKey.separateCombinedScale.rawValue) ? .on : .off
     self.updateGridLayout()
   }
 
@@ -193,17 +189,6 @@ class KeyboardPrefsViewController: NSViewController {
     default: break
     }
     app.updateMediaKeyTap()
-  }
-
-  @IBAction func separateCombinedScale(_ sender: NSButton) {
-    switch sender.state {
-    case .on:
-      prefs.set(true, forKey: PrefKey.separateCombinedScale.rawValue)
-    case .off:
-      prefs.set(false, forKey: PrefKey.separateCombinedScale.rawValue)
-    default: break
-    }
-    self.updateGridLayout()
   }
 
   @IBAction func disableAltBrightnessKeys(_ sender: NSButton) {

@@ -41,9 +41,6 @@
 /* Class = "NSTextFieldCell"; title = "Brightness:"; ObjectID = "Bhb-6l-uPQ"; */
 "Bhb-6l-uPQ.title" = "Jas:";
 
-/* Class = "NSTextFieldCell"; title = "(Software->DDC)"; ObjectID = "Bid-UL-blc"; */
-"Bid-UL-blc.title" = "(Softvér->DDC)";
-
 /* Class = "NSTextFieldCell"; title = "OSD scale:"; ObjectID = "Bqc-s3-C0w"; */
 "Bqc-s3-C0w.title" = "OSD stupnica:";
 
@@ -107,9 +104,6 @@
 /* Class = "NSTextFieldCell"; title = "Control your external displays brightness, contrast and volume directly from your Mac, using menulet sliders or the keyboard, including native Apple keys."; ObjectID = "Mh5-1A-apq"; */
 "Mh5-1A-apq.title" = "Ovládajte jas, kontrast a hlasitosť externých displejov priamo z Macu pomocou posuvníkov menu alebo klávesnice vrátane natívnych Apple klávesov.";
 
-/* Class = "NSButtonCell"; title = "Separate scales for combined hardware & software dimming"; ObjectID = "O8o-hI-8eR"; */
-"O8o-hI-8eR.title" = "Samostatné stupnice pre kombinované hardvérové a softvérové stmievanie";
-
 /* Class = "NSMenuItem"; title = "Standard keyboard brightness keys"; ObjectID = "Oke-bW-cb1"; */
 "Oke-bW-cb1.title" = "Štandardné klávesy jasu klávesnice";
 
@@ -136,9 +130,6 @@
 
 /* Class = "NSMenuItem"; title = "Change volume for all screens"; ObjectID = "Xih-P5-NyM"; */
 "Xih-P5-NyM.title" = "Zmeniť hlasitosť pre všetky displeje";
-
-/* Class = "NSTextFieldCell"; title = "Full OSD scale will be available for hardware brightness control and after reaching 0 brightness, further software dimming will be used."; ObjectID = "YHZ-VL-QJ3"; */
-"YHZ-VL-QJ3.title" = "Pre hardvérové ovládanie jasu bude k dispozícii celá stupnica OSD a po dosiahnutí jasu 0 sa použije ďalšie softvérové stmievanie.";
 
 /* Class = "NSTextFieldCell"; title = "Identifier:"; ObjectID = "YqZ-LS-YvR"; */
 "YqZ-LS-YvR.title" = "Identifikátor:";
@@ -256,6 +247,3 @@
 
 /* Class = "NSMenuItem"; title = "Disable keyboard"; ObjectID = "zHa-xo-XPW"; */
 "zHa-xo-XPW.title" = "Vypnúť klávesnicu";
-
-/* Class = "NSTextFieldCell"; title = "Combined dimming switchover point:"; ObjectID = "zv8-pZ-OPy"; */
-"zv8-pZ-OPy.title" = "Kombinovaný prepínací bod stmievania:";

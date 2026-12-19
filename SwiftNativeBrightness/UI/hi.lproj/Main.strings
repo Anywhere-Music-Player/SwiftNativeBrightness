@@ -56,9 +56,6 @@
 /* Class = "NSTextFieldCell"; title = "Brightness:"; ObjectID = "Bhb-6l-uPQ"; */
 "Bhb-6l-uPQ.title" = "चमकः";
 
-/* Class = "NSTextFieldCell"; title = "(Software->DDC)"; ObjectID = "Bid-UL-blc"; */
-"Bid-UL-blc.title" = "(सॉफ्टवेयर-> डीडीसी)";
-
 /* Class = "NSTextFieldCell"; title = "OSD scale:"; ObjectID = "Bqc-s3-C0w"; */
 "Bqc-s3-C0w.title" = "ओ. एस. डी. स्केलः";
 
@@ -119,9 +116,6 @@
 /* Class = "NSTextFieldCell"; title = "Control your external displays brightness, contrast and volume directly from your Mac, using menulet sliders or the keyboard, including native Apple keys."; ObjectID = "Mh5-1A-apq"; */
 "Mh5-1A-apq.title" = "मेन्यूलेट स्लाइडर या कीबोर्ड का उपयोग करके अपने मैक से सीधे अपने बाहरी डिस्प्ले की चमक, कंट्रास्ट और वॉल्यूम को नियंत्रित करें, जिसमें देशी ऐप्पल कुंजी भी शामिल हैं।";
 
-/* Class = "NSButtonCell"; title = "Separate scales for combined hardware & software dimming"; ObjectID = "O8o-hI-8eR"; */
-"O8o-hI-8eR.title" = "संयुक्त हार्डवेयर और सॉफ्टवेयर डिमिंग के लिए अलग पैमाने";
-
 /* Class = "NSMenuItem"; title = "Standard keyboard brightness keys"; ObjectID = "Oke-bW-cb1"; */
 "Oke-bW-cb1.title" = "मानक कीबोर्ड चमक कुंजी";
 
@@ -151,9 +145,6 @@
 
 /* Class = "NSMenuItem"; title = "Change volume for all screens"; ObjectID = "Xih-P5-NyM"; */
 "Xih-P5-NyM.title" = "सभी स्क्रीनों के लिए मात्रा बदलें";
-
-/* Class = "NSTextFieldCell"; title = "Full OSD scale will be available for hardware brightness control and after reaching 0 brightness, further software dimming will be used."; ObjectID = "YHZ-VL-QJ3"; */
-"YHZ-VL-QJ3.title" = "हार्डवेयर ब्राइटनेस कंट्रोल के लिए फुल ओएसडी स्केल उपलब्ध होगा और 0 ब्राइटनेस तक पहुंचने के बाद आगे सॉफ्टवेयर डिमिंग का उपयोग किया जाएगा";
 
 /* Class = "NSTextFieldCell"; title = "Identifier:"; ObjectID = "YqZ-LS-YvR"; */
 "YqZ-LS-YvR.title" = "पहचानकर्ता:";
@@ -283,6 +274,3 @@
 
 /* Class = "NSMenuItem"; title = "Disable keyboard"; ObjectID = "zHa-xo-XPW"; */
 "zHa-xo-XPW.title" = "कुंजीपटल निष्क्रिय करें";
-
-/* Class = "NSTextFieldCell"; title = "Combined dimming switchover point:"; ObjectID = "zv8-pZ-OPy"; */
-"zv8-pZ-OPy.title" = "कम्बाइंड डिमिंग स्विचओवर प्वाइंटः";

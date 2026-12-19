@@ -35,7 +35,7 @@ struct SettingsMemoryCheck {
     }
     func poll(_ index: Int) {
       // The same per-display key shape written by AppleDisplay.refreshBrightness().
-      defaults.set(Float(index % 100) / 100, forKey: "value16(TestDisplay@1)")
+      defaults.set(Float(index % 100) / 100, forKey: "brightness(TestDisplay@1)")
       settle()
     }
     func allocatedBytes() -> Int {

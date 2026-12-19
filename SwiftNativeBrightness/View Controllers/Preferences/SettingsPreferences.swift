@@ -10,7 +10,6 @@ final class SettingsPreferences: ObservableObject {
   }
 
   let defaults: UserDefaults
-  private let beforeChange: (PrefKey) -> Void
   private let afterChange: (PrefKey) -> Void
   private let readLoginStatus: () -> LoginStatus
   private let changeLoginStatus: (Bool) -> Void
@@ -21,13 +20,11 @@ final class SettingsPreferences: ObservableObject {
 
   init(
     defaults: UserDefaults,
-    beforeChange: @escaping (PrefKey) -> Void = { _ in },
     afterChange: @escaping (PrefKey) -> Void = { _ in },
     readLoginStatus: @escaping () -> LoginStatus = { .disabled },
     changeLoginStatus: @escaping (Bool) -> Void = { _ in }
   ) {
     self.defaults = defaults
-    self.beforeChange = beforeChange
     self.afterChange = afterChange
     self.readLoginStatus = readLoginStatus
     self.changeLoginStatus = changeLoginStatus
@@ -42,7 +39,7 @@ final class SettingsPreferences: ObservableObject {
 
   private static func settingsDefaults(in defaults: UserDefaults) -> NSDictionary {
     // Settings use bare PrefKey names. Display telemetry has a display suffix,
-    // e.g. value16(Display@1), and must not invalidate the hosted SwiftUI forms.
+    // e.g. brightness(Display@1), and must not invalidate the hosted SwiftUI forms.
     defaults.dictionaryRepresentation().filter { PrefKey(rawValue: $0.key) != nil } as NSDictionary
   }
 
@@ -60,7 +57,6 @@ final class SettingsPreferences: ObservableObject {
         let storedValue = value != inverted
         guard self.defaults.bool(forKey: key.rawValue) != storedValue else { return }
         self.objectWillChange.send()
-        self.beforeChange(key)
         self.defaults.set(storedValue, forKey: key.rawValue)
         self.afterChange(key)
       }
@@ -73,7 +69,6 @@ final class SettingsPreferences: ObservableObject {
       set: { value in
         guard self.defaults.integer(forKey: key.rawValue) != value else { return }
         self.objectWillChange.send()
-        self.beforeChange(key)
         self.defaults.set(value, forKey: key.rawValue)
         self.afterChange(key)
       }
@@ -98,6 +93,26 @@ final class SettingsPreferences: ObservableObject {
 
 /// This app starts at build 1 in its own preferences domain.
 enum SettingsBuildCompatibility {
+  static func migrateBrightness(in defaults: UserDefaults, displayID: String, usesDDC: Bool) {
+    let oldKey = "value16" + displayID
+    guard let saved = defaults.object(forKey: oldKey) as? NSNumber else { return }
+
+    let newKey = PrefKey.brightness.rawValue + displayID
+    let oldThresholdKey = "combinedBrightnessSwitchingPoint" + displayID
+    if defaults.object(forKey: newKey) == nil {
+      var value = saved.floatValue
+      // Recover the backlight level from the old slider before startup can restore it.
+      if usesDDC, defaults.object(forKey: "maxDDC16" + displayID) != nil, !defaults.bool(forKey: "disableCombinedBrightness") {
+        let offset = min(7, max(-8, defaults.integer(forKey: oldThresholdKey)))
+        let threshold = Float(offset + 8) / 16
+        value = max(0, (value - threshold) / (1 - threshold))
+      }
+      defaults.set(value, forKey: newKey)
+    }
+    defaults.removeObject(forKey: oldKey)
+    defaults.removeObject(forKey: oldThresholdKey)
+  }
+
   static func shouldReset(previousBuild: Int, currentBuild: Int) -> Bool {
     previousBuild > currentBuild
   }

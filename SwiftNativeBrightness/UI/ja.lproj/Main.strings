@@ -56,9 +56,6 @@
 /* Class = "NSTextFieldCell"; title = "Brightness:"; ObjectID = "Bhb-6l-uPQ"; */
 "Bhb-6l-uPQ.title" = "輝度:";
 
-/* Class = "NSTextFieldCell"; title = "(Software->DDC)"; ObjectID = "Bid-UL-blc"; */
-"Bid-UL-blc.title" = "(ソフトウェア->DDC)";
-
 /* Class = "NSTextFieldCell"; title = "OSD scale:"; ObjectID = "Bqc-s3-C0w"; */
 "Bqc-s3-C0w.title" = "OSDスケール:";
 
@@ -119,9 +116,6 @@
 /* Class = "NSTextFieldCell"; title = "Control your external displays brightness, contrast and volume directly from your Mac, using menulet sliders or the keyboard, including native Apple keys."; ObjectID = "Mh5-1A-apq"; */
 "Mh5-1A-apq.title" = "menuletスライダーやキーボード (ネイティブAppleキーボードを含む) を使用して、外部ディスプレイの輝度、コントラスト、音量をMacから直接制御します。";
 
-/* Class = "NSButtonCell"; title = "Separate scales for combined hardware & software dimming"; ObjectID = "O8o-hI-8eR"; */
-"O8o-hI-8eR.title" = "ハードウェアとソフトウェアを組み合わせた調光のためスケールを分離する";
-
 /* Class = "NSMenuItem"; title = "Standard keyboard brightness keys"; ObjectID = "Oke-bW-cb1"; */
 "Oke-bW-cb1.title" = "標準キーボードの輝度キー";
 
@@ -151,9 +145,6 @@
 
 /* Class = "NSMenuItem"; title = "Change volume for all screens"; ObjectID = "Xih-P5-NyM"; */
 "Xih-P5-NyM.title" = "すべての画面の音量を変更";
-
-/* Class = "NSTextFieldCell"; title = "Full OSD scale will be available for hardware brightness control and after reaching 0 brightness, further software dimming will be used."; ObjectID = "YHZ-VL-QJ3"; */
-"YHZ-VL-QJ3.title" = "フルOSDスケールはハードウェア輝度制御に対して有効となり、輝度が0に達した後さらにソフトウェア調光が使用されます。";
 
 /* Class = "NSTextFieldCell"; title = "Identifier:"; ObjectID = "YqZ-LS-YvR"; */
 "YqZ-LS-YvR.title" = "識別子:";
@@ -283,6 +274,3 @@
 
 /* Class = "NSMenuItem"; title = "Disable keyboard"; ObjectID = "zHa-xo-XPW"; */
 "zHa-xo-XPW.title" = "キーボード無効";
-
-/* Class = "NSTextFieldCell"; title = "Combined dimming switchover point:"; ObjectID = "zv8-pZ-OPy"; */
-"zv8-pZ-OPy.title" = "複合調光切替点:";

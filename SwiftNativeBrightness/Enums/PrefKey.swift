@@ -42,12 +42,6 @@ enum PrefKey: String {
   /// Show volume sliders
   case hideVolume
 
-  /// Lower via software after brightness
-  case disableCombinedBrightness
-
-  /// Use separated OSD scale for combined brightness
-  case separateCombinedScale
-
   /// Do not show sliders for Apple displays (including built-in display) in menu
   case hideAppleFromMenu
 
@@ -127,8 +121,8 @@ enum PrefKey: String {
   /// Software brightness for display
   case SwBrightness
 
-  /// Combined brightness switching point
-  case combinedBrightnessSwitchingPoint
+  /// Brightness on the display's active control scale
+  case brightness
 
   /// Friendly name
   case friendlyName

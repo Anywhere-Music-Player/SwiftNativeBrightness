@@ -142,11 +142,7 @@ class DisplaysPrefsViewController: NSViewController, NSTableViewDataSource, NSTa
       cell.enabledButton.state = display.readPrefAsBool(key: .isDisabled) ? .off : .on
       // Enabled
       cell.avoidGamma.state = display.readPrefAsBool(key: .avoidGamma) ? .on : .off
-      if (display as? OtherDisplay)?.isVirtual ?? true {
-        cell.avoidGamma.isEnabled = false
-      } else {
-        cell.avoidGamma.isEnabled = true
-      }
+      cell.avoidGamma.isEnabled = (display as? OtherDisplay)?.isSw() == true && !display.isVirtual
       // DDC
       cell.ddcButton.state = ((display as? OtherDisplay)?.isSw() ?? true) ? .off : .on
       if ((display as? OtherDisplay)?.isSwOnly() ?? true) || ((display as? OtherDisplay)?.isVirtual ?? true) {
@@ -187,9 +183,6 @@ class DisplaysPrefsViewController: NSViewController, NSTableViewDataSource, NSTa
         cell.longerDelayButton.state = otherDisplay.readPrefAsBool(key: .longerDelay) ? .on : .off
         cell.enableMuteButton.isEnabled = true
         cell.enableMuteButton.state = otherDisplay.readPrefAsBool(key: .enableMuteUnmute) ? .on : .off
-
-        cell.combinedBrightnessSwitchingPoint.isEnabled = true
-        cell.combinedBrightnessSwitchingPoint.intValue = Int32(otherDisplay.readPrefAsInt(key: .combinedBrightnessSwitchingPoint))
 
         cell.audioDeviceNameOverride.isEnabled = true
         cell.audioDeviceNameOverride.stringValue = otherDisplay.readPrefAsString(key: .audioDeviceNameOverride)
@@ -243,9 +236,6 @@ class DisplaysPrefsViewController: NSViewController, NSTableViewDataSource, NSTa
         cell.longerDelayButton.isEnabled = false
         cell.enableMuteButton.state = .off
         cell.enableMuteButton.isEnabled = false
-
-        cell.combinedBrightnessSwitchingPoint.intValue = 0
-        cell.combinedBrightnessSwitchingPoint.isEnabled = false
 
         cell.audioDeviceNameOverride.isEnabled = false
         cell.audioDeviceNameOverride.stringValue = ""
@@ -303,7 +293,7 @@ class DisplaysPrefsViewController: NSViewController, NSTableViewDataSource, NSTa
 
   func updateDisplayListRowHeight() {
     if prefs.bool(forKey: PrefKey.showAdvancedSettings.rawValue) {
-      self.displayList?.rowHeight = 520
+      self.displayList?.rowHeight = 488
       self.constraintHeight?.constant = self.displayList.rowHeight + 15 + 30
     } else {
       self.displayList?.rowHeight = 180

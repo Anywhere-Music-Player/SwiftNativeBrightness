@@ -94,12 +94,12 @@ class OSDUtils: NSObject {
 
   static let chicletCount: Float = 16
 
-  static func chiclet(fromValue value: Float, maxValue: Float, half: Bool = false) -> Float {
-    (value * self.chicletCount * (half ? 2 : 1)) / maxValue
+  static func chiclet(fromValue value: Float, maxValue: Float) -> Float {
+    value * self.chicletCount / maxValue
   }
 
-  static func value(fromChiclet chiclet: Float, maxValue: Float, half: Bool = false) -> Float {
-    (chiclet * maxValue) / (self.chicletCount * (half ? 2 : 1))
+  static func value(fromChiclet chiclet: Float, maxValue: Float) -> Float {
+    chiclet * maxValue / self.chicletCount
   }
 
   static func getDistance(fromNearestChiclet chiclet: Float) -> Float {

@@ -124,26 +124,11 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
       return
     }
     for display in affectedDisplays where !display.readPrefAsBool(key: .isDisabled) {
-      switch mediaKey {
-      case .brightnessUp:
-        if isContrast, let otherDisplay = display as? OtherDisplay {
-          otherDisplay.stepContrast(isUp: mediaKey == .brightnessUp, isSmallIncrement: isSmallIncrement)
-        } else {
-          var isAnyDisplayInSwAfterBrightnessMode = false
-          for display in affectedDisplays where ((display as? OtherDisplay)?.isSwBrightnessNotDefault() ?? false) && !((display as? OtherDisplay)?.isSw() ?? false) && prefs.bool(forKey: PrefKey.separateCombinedScale.rawValue) {
-            isAnyDisplayInSwAfterBrightnessMode = true
-          }
-          if !(isAnyDisplayInSwAfterBrightnessMode && !(((display as? OtherDisplay)?.isSwBrightnessNotDefault() ?? false) && !((display as? OtherDisplay)?.isSw() ?? false))) {
-            display.stepBrightness(isUp: mediaKey == .brightnessUp, isSmallIncrement: isSmallIncrement)
-          }
-        }
-      case .brightnessDown:
-        if isContrast, let otherDisplay = display as? OtherDisplay {
-          otherDisplay.stepContrast(isUp: mediaKey == .brightnessUp, isSmallIncrement: isSmallIncrement)
-        } else {
-          display.stepBrightness(isUp: mediaKey == .brightnessUp, isSmallIncrement: isSmallIncrement)
-        }
-      default: continue
+      let isUp = mediaKey == .brightnessUp
+      if isContrast, let otherDisplay = display as? OtherDisplay {
+        otherDisplay.stepContrast(isUp: isUp, isSmallIncrement: isSmallIncrement)
+      } else {
+        display.stepBrightness(isUp: isUp, isSmallIncrement: isSmallIncrement)
       }
     }
   }

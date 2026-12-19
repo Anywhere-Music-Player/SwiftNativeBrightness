@@ -60,7 +60,10 @@ class Display: Equatable {
   }
 
   private func getKey(key: PrefKey? = nil, for command: Command? = nil) -> String {
-    (key ?? PrefKey.value).rawValue + (command != nil ? String((command ?? Command.none).rawValue) : "") + self.prefsId
+    if key == nil, command == .brightness {
+      return PrefKey.brightness.rawValue + self.prefsId
+    }
+    return (key ?? PrefKey.value).rawValue + (command != nil ? String((command ?? Command.none).rawValue) : "") + self.prefsId
   }
 
   init(_ identifier: CGDirectDisplayID, name: String, vendorNumber: UInt32?, modelNumber: UInt32?, serialNumber: UInt32?, isVirtual: Bool = false, isDummy: Bool = false) {
@@ -73,16 +76,6 @@ class Display: Equatable {
     self.isDummy = isDummy
     self.prefsId = "(\(name.filter { !$0.isWhitespace })\(vendorNumber ?? 0)\(modelNumber ?? 0)@\(self.isVirtual ? (self.serialNumber ?? 9999) : identifier))"
     os_log("Display init with prefsIdentifier %{public}@", type: .info, self.prefsId)
-    self.swUpdateDefaultGammaTable()
-    self.smoothBrightnessTransient = self.getBrightness()
-    if self.isVirtual || self.readPrefAsBool(key: PrefKey.avoidGamma), !self.isDummy {
-      os_log("Creating or updating shade for display %{public}@", type: .info, String(self.identifier))
-      _ = DisplayManager.shared.updateShade(displayID: self.identifier)
-    } else {
-      os_log("Destroying shade (if exists) for display %{public}@", type: .info, String(self.identifier))
-      _ = DisplayManager.shared.destroyShade(displayID: self.identifier)
-    }
-    self.brightnessSyncSourceValue = self.getBrightness()
   }
 
   func calcNewBrightness(isUp: Bool, isSmallIncrement: Bool) -> Float {
@@ -290,7 +283,7 @@ class Display: Equatable {
 
   func checkGammaInterference() {
     let currentSwBrightness = self.getSwBrightness()
-    guard !self.isDummy, !DisplayManager.shared.gammaInterferenceWarningShown, !(prefs.bool(forKey: PrefKey.disableCombinedBrightness.rawValue)), !self.readPrefAsBool(key: .avoidGamma), !self.isVirtual, !self.smoothBrightnessRunning, self.prefExists(key: .SwBrightness), abs(currentSwBrightness - self.readPrefAsFloat(key: .SwBrightness)) > 0.02 else {
+    guard !self.isDummy, !DisplayManager.shared.gammaInterferenceWarningShown, !self.readPrefAsBool(key: .avoidGamma), !self.isVirtual, !self.smoothBrightnessRunning, self.prefExists(key: .SwBrightness), abs(currentSwBrightness - self.readPrefAsFloat(key: .SwBrightness)) > 0.02 else {
       return
     }
     DisplayManager.shared.gammaInterferenceCounter += 1
@@ -305,7 +298,7 @@ class Display: Equatable {
       alert.addButton(withTitle: NSLocalizedString("Disable gamma control for my displays", comment: "Shown in the alert dialog"))
       alert.alertStyle = NSAlert.Style.critical
       if alert.runModal() != .alertFirstButtonReturn {
-        for otherDisplay in DisplayManager.shared.getOtherDisplays() {
+        for otherDisplay in DisplayManager.shared.getOtherDisplays() where otherDisplay.isSw() {
           _ = otherDisplay.setSwBrightness(1)
           _ = otherDisplay.setDirectBrightness(1)
           otherDisplay.savePref(true, key: .avoidGamma)
@@ -322,16 +315,6 @@ class Display: Equatable {
 
   func resetSwBrightness() -> Bool {
     self.setSwBrightness(1)
-  }
-
-  func isSwBrightnessNotDefault() -> Bool {
-    guard !self.isVirtual, !self.isDummy else {
-      return false
-    }
-    if self.getSwBrightness() < 1 {
-      return true
-    }
-    return false
   }
 
   func refreshBrightness() -> Float {

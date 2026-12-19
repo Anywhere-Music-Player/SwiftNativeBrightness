@@ -144,13 +144,7 @@ class KeyboardShortcutsManager {
       return
     }
     for display in affectedDisplays where !display.readPrefAsBool(key: .isDisabled) {
-      var isAnyDisplayInSwAfterBrightnessMode = false
-      for display in affectedDisplays where ((display as? OtherDisplay)?.isSwBrightnessNotDefault() ?? false) && !((display as? OtherDisplay)?.isSw() ?? false) && prefs.bool(forKey: PrefKey.separateCombinedScale.rawValue) {
-        isAnyDisplayInSwAfterBrightnessMode = true
-      }
-      if !(isAnyDisplayInSwAfterBrightnessMode && !(((display as? OtherDisplay)?.isSwBrightnessNotDefault() ?? false) && !((display as? OtherDisplay)?.isSw() ?? false))) {
-        display.stepBrightness(isUp: isUp, isSmallIncrement: prefs.bool(forKey: PrefKey.useFineScaleBrightness.rawValue))
-      }
+      display.stepBrightness(isUp: isUp, isSmallIncrement: prefs.bool(forKey: PrefKey.useFineScaleBrightness.rawValue))
     }
   }
 
