@@ -187,6 +187,17 @@ enum PollingMode: Int {
   case normal = 0
   case heavy = 1
   case custom = 2
+
+  static func readAttempts(mode: Int, customCount: @autoclosure () -> Int) -> Int {
+    switch Self(rawValue: mode) ?? .none {
+    case .none: return 0
+    case .minimal: return 1
+    case .normal: return 5
+    case .heavy: return 20
+    // Earlier versions allowed negative custom counts in display preferences.
+    case .custom: return max(0, customCount())
+    }
+  }
 }
 
 enum MenuIcon: Int {

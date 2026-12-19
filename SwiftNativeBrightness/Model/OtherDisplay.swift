@@ -14,14 +14,10 @@ class OtherDisplay: Display {
   var writeDDCLastSavedValue: [Command: UInt16] = [:]
   var pollingCount: Int {
     get {
-      switch self.readPrefAsInt(key: .pollingMode) {
-      case PollingMode.none.rawValue: return 0
-      case PollingMode.minimal.rawValue: return 1
-      case PollingMode.normal.rawValue: return 5
-      case PollingMode.heavy.rawValue: return 20
-      case PollingMode.custom.rawValue: return prefs.integer(forKey: PrefKey.pollingCount.rawValue + self.prefsId)
-      default: return PollingMode.none.rawValue
-      }
+      PollingMode.readAttempts(
+        mode: self.readPrefAsInt(key: .pollingMode),
+        customCount: prefs.integer(forKey: PrefKey.pollingCount.rawValue + self.prefsId)
+      )
     }
     set { prefs.set(newValue, forKey: PrefKey.pollingCount.rawValue + self.prefsId) }
   }
@@ -61,10 +57,11 @@ class OtherDisplay: Display {
     }
     os_log("Setting up display %{public}@ for %{public}@", type: .info, String(self.identifier), String(reflecting: command))
     if !self.isSw() {
-      if prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.read.rawValue, self.pollingCount != 0, !app.safeMode {
-        os_log("- Reading DDC from display %{public}@ times", type: .info, String(self.pollingCount))
+      let attempts = self.pollingCount
+      if prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.read.rawValue, attempts > 0, !app.safeMode {
+        os_log("- Reading DDC from display %{public}@ times", type: .info, String(attempts))
         let delay = self.readPrefAsBool(key: .longerDelay) ? UInt64(40 * kMillisecondScale) : nil
-        ddcValues = self.readDDCValues(for: command, tries: UInt(self.pollingCount), minReplyDelay: delay)
+        ddcValues = self.readDDCValues(for: command, tries: UInt(attempts), minReplyDelay: delay)
         if let values = ddcValues, values.1 == 0 || values.0 > values.1 {
           DiagnosticLog.shared.record("\(self.name) \(command): rejected range current=\(values.0) max=\(values.1)")
           ddcValues = nil
@@ -121,10 +118,11 @@ class OtherDisplay: Display {
       return
     }
     var currentMuteValue = self.readPrefAsInt(for: .audioMuteScreenBlank) == 0 ? 2 : self.readPrefAsInt(for: .audioMuteScreenBlank)
-    if self.pollingCount != 0, !app.safeMode, prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.read.rawValue {
-      os_log("- Reading DDC from display %{public}@ times for Mute", type: .info, String(self.pollingCount))
+    let attempts = self.pollingCount
+    if attempts > 0, !app.safeMode, prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.read.rawValue {
+      os_log("- Reading DDC from display %{public}@ times for Mute", type: .info, String(attempts))
       let delay = self.readPrefAsBool(key: .longerDelay) ? UInt64(40 * kMillisecondScale) : nil
-      if let muteValues: (current: UInt16, max: UInt16) = self.readDDCValues(for: .audioMuteScreenBlank, tries: UInt(self.pollingCount), minReplyDelay: delay) {
+      if let muteValues: (current: UInt16, max: UInt16) = self.readDDCValues(for: .audioMuteScreenBlank, tries: UInt(attempts), minReplyDelay: delay) {
         os_log("- Success, current Mute setting: %{public}@", type: .info, String(muteValues.current))
         currentMuteValue = Int(muteValues.current)
       } else {

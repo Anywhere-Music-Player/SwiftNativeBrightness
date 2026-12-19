@@ -17,6 +17,21 @@ final class SettingsPreferencesTests: XCTestCase {
     super.tearDown()
   }
 
+  func testLegacyCustomPollingCountsDisableReadsUnlessPositive() {
+    let key = PrefKey.pollingCount.rawValue + "(Test@1)"
+    for (stored, expected) in [(Int.min, 0), (-1, 0), (0, 0), (7, 7)] {
+      self.defaults.set(stored, forKey: key)
+      let attempts = PollingMode.readAttempts(mode: PollingMode.custom.rawValue, customCount: self.defaults.integer(forKey: key))
+      XCTAssertEqual(attempts, expected)
+    }
+  }
+
+  func testPollingPresetsAndUnknownModeIgnoreCustomCount() {
+    for (mode, expected) in [(-2, 0), (-1, 1), (0, 5), (1, 20), (99, 0)] {
+      XCTAssertEqual(PollingMode.readAttempts(mode: mode, customCount: 7), expected)
+    }
+  }
+
   func testExistingValuesAndInvertedPreferencesArePreserved() {
     self.defaults.set(true, forKey: PrefKey.disableSmoothBrightness.rawValue)
     self.defaults.set(false, forKey: PrefKey.showSystemControls.rawValue)
