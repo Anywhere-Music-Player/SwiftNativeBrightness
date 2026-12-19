@@ -19,13 +19,6 @@ let prefs = UserDefaults.standard
 // Canvas previews provide isolated settings data and must not start display control.
 private let isRunningForPreviews = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
 
-// Views
-private let storyboard = isRunningForPreviews ? nil : NSStoryboard(name: "Main", bundle: Bundle.main)
-let displaysPrefsVc = storyboard?.instantiateController(withIdentifier: "DisplaysPrefsVC") as? DisplaysPrefsViewController
-let keyboardPrefsVc = storyboard?.instantiateController(withIdentifier: "KeyboardPrefsVC") as? KeyboardPrefsViewController
-let aboutPrefsVc = storyboard?.instantiateController(withIdentifier: "AboutPrefsVC") as? AboutPrefsViewController
-let onboardingVc = storyboard?.instantiateController(withIdentifier: "onboardingViewController") as? NSWindowController
-
 if !isRunningForPreviews {
   autoreleasepool { () in
     let mc = NSApplication.shared

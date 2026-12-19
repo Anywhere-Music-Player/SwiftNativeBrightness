@@ -202,17 +202,17 @@ class MenuHandler: NSMenu, NSMenuDelegate {
     var addedSliderHandlers: [SliderHandler] = []
     display.sliderHandler[.audioSpeakerVolume] = nil
     if let otherDisplay = display as? OtherDisplay, !otherDisplay.isSw(), !display.readPrefAsBool(key: .unavailableDDC, for: .audioSpeakerVolume), !prefs.bool(forKey: PrefKey.hideVolume.rawValue) {
-      let title = NSLocalizedString("Volume", comment: "Shown in menu")
+      let title = String(localized: "Volume", comment: "Shown in menu")
       addedSliderHandlers.append(self.setupMenuSliderHandler(command: .audioSpeakerVolume, display: display, title: title))
     }
     display.sliderHandler[.contrast] = nil
     if let otherDisplay = display as? OtherDisplay, !otherDisplay.isSw(), !display.readPrefAsBool(key: .unavailableDDC, for: .contrast), prefs.bool(forKey: PrefKey.showContrast.rawValue) {
-      let title = NSLocalizedString("Contrast", comment: "Shown in menu")
+      let title = String(localized: "Contrast", comment: "Shown in menu")
       addedSliderHandlers.append(self.setupMenuSliderHandler(command: .contrast, display: display, title: title))
     }
     display.sliderHandler[.brightness] = nil
     if !display.readPrefAsBool(key: .unavailableDDC, for: .brightness), !prefs.bool(forKey: PrefKey.hideBrightness.rawValue) {
-      let title = NSLocalizedString("Brightness", comment: "Shown in menu")
+      let title = String(localized: "Brightness", comment: "Shown in menu")
       addedSliderHandlers.append(self.setupMenuSliderHandler(command: .brightness, display: display, title: title))
     }
     if prefs.integer(forKey: PrefKey.multiSliders.rawValue) != MultiSliders.combine.rawValue {
@@ -238,14 +238,14 @@ class MenuHandler: NSMenu, NSMenuDelegate {
     guard style != MenuItemStyle.hide.rawValue else { return }
     let showIcons = style == MenuItemStyle.icon.rawValue
     self.addItem(NSMenuItem.separator())
-    self.addSystemMenuAction(title: NSLocalizedString("Settings…", comment: "Shown in menu"),
+    self.addSystemMenuAction(title: String(localized: "Settings…", comment: "Shown in menu"),
                              symbol: showIcons ? "gearshape" : nil,
                              action: #selector(app.prefsClicked), target: app, key: ",")
-    self.addSystemMenuAction(title: NSLocalizedString("Check for updates…", comment: "Shown in menu"),
+    self.addSystemMenuAction(title: String(localized: "Check for updates…", comment: "Shown in menu"),
                              symbol: showIcons ? "arrow.triangle.2.circlepath" : nil,
                              action: #selector(app.checkForUpdates(_:)), target: app)
     self.addItem(NSMenuItem.separator())
-    self.addSystemMenuAction(title: NSLocalizedString("Quit", comment: "Shown in menu"),
+    self.addSystemMenuAction(title: String(localized: "Quit", comment: "Shown in menu"),
                              symbol: nil, action: #selector(app.quitClicked), target: app, key: "q")
   }
 

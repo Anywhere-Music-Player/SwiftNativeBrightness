@@ -75,7 +75,7 @@ private struct NightShiftMenuSlider: NSViewRepresentable {
     control.controlSize = .small
     control.target = control
     control.action = #selector(Control.valueChanged)
-    control.setAccessibilityLabel(NSLocalizedString("Night Shift Temperature", comment: ""))
+    control.setAccessibilityLabel(String(localized: "Night Shift Temperature", comment: ""))
     return control
   }
 

@@ -152,8 +152,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     if self.safeMode || SettingsBuildCompatibility.shouldReset(previousBuild: previousBuildNumber, currentBuild: currentBuildNumber), let bundleID = Bundle.main.bundleIdentifier {
       if !self.safeMode {
         let alert = NSAlert()
-        alert.messageText = NSLocalizedString("Incompatible previous version", comment: "Shown in the alert dialog")
-        alert.informativeText = NSLocalizedString("Settings for an incompatible previous app version detected. Default settings are reloaded.", comment: "Shown in the alert dialog")
+        alert.messageText = String(localized: "Incompatible previous version", comment: "Shown in the alert dialog")
+        alert.informativeText = String(localized: "Settings for an incompatible previous app version detected. Default settings are reloaded.", comment: "Shown in the alert dialog")
         alert.runModal()
       }
       prefs.removePersistentDomain(forName: bundleID)
@@ -215,7 +215,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     if !firstrun || prefs.integer(forKey: PrefKey.startupAction.rawValue) == StartupAction.write.rawValue {
       DisplayManager.shared.restoreSwBrightnessForAllDisplays(async: !prefs.bool(forKey: PrefKey.disableSmoothBrightness.rawValue))
     }
-    displaysPrefsVc?.loadDisplayList()
+    NotificationCenter.default.post(name: .displaySettingsChanged, object: nil)
     self.job(start: true)
   }
 
@@ -446,15 +446,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     if NSEvent.modifierFlags.contains(NSEvent.ModifierFlags.shift) {
       self.safeMode = true
       let alert = NSAlert()
-      alert.messageText = NSLocalizedString("Safe Mode Activated", comment: "Shown in the alert dialog")
-      alert.informativeText = NSLocalizedString("Shift was pressed during launch. SwiftNativeBrightness started in safe mode. Default settings are reloaded, DDC read is blocked.", comment: "Shown in the alert dialog")
+      alert.messageText = String(localized: "Safe Mode Activated", comment: "Shown in the alert dialog")
+      alert.informativeText = String(localized: "Shift was pressed during launch. SwiftNativeBrightness started in safe mode. Default settings are reloaded, DDC read is blocked.", comment: "Shown in the alert dialog")
       alert.runModal()
     }
   }
 
+  private var onboardingWindow: NSWindowController?
+
   private func showOnboardingWindow() {
-    onboardingVc?.showWindow(self)
-    onboardingVc?.window?.center()
+    let controller = OnboardingView.makeWindow()
+    self.onboardingWindow = controller
+    controller.window?.center()
+    controller.showWindow(self)
     NSApp.activate(ignoringOtherApps: true)
   }
 

@@ -292,10 +292,10 @@ class Display: Equatable {
     if DisplayManager.shared.gammaInterferenceCounter >= 3 {
       DisplayManager.shared.gammaInterferenceWarningShown = true
       let alert = NSAlert()
-      alert.messageText = NSLocalizedString("Is f.lux or similar running?", comment: "Shown in the alert dialog")
-      alert.informativeText = NSLocalizedString("An other app seems to change the brightness or colors which causes issues.\n\nTo solve this, you need to quit the other app or disable gamma control for your displays in SwiftNativeBrightness!", comment: "Shown in the alert dialog")
-      alert.addButton(withTitle: NSLocalizedString("I'll quit the other app", comment: "Shown in the alert dialog"))
-      alert.addButton(withTitle: NSLocalizedString("Disable gamma control for my displays", comment: "Shown in the alert dialog"))
+      alert.messageText = String(localized: "Is f.lux or similar running?", comment: "Shown in the alert dialog")
+      alert.informativeText = String(localized: "An other app seems to change the brightness or colors which causes issues.\n\nTo solve this, you need to quit the other app or disable gamma control for your displays in SwiftNativeBrightness!", comment: "Shown in the alert dialog")
+      alert.addButton(withTitle: String(localized: "I'll quit the other app", comment: "Shown in the alert dialog"))
+      alert.addButton(withTitle: String(localized: "Disable gamma control for my displays", comment: "Shown in the alert dialog"))
       alert.alertStyle = NSAlert.Style.critical
       if alert.runModal() != .alertFirstButtonReturn {
         for otherDisplay in DisplayManager.shared.getOtherDisplays() where otherDisplay.isSw() {
@@ -305,7 +305,7 @@ class Display: Equatable {
           _ = otherDisplay.setSwBrightness(1)
           DisplayManager.shared.gammaInterferenceWarningShown = false
           DisplayManager.shared.gammaInterferenceCounter = 0
-          displaysPrefsVc?.loadDisplayList()
+          NotificationCenter.default.post(name: .displaySettingsChanged, object: nil)
         }
       } else {
         os_log("We won't watch for gamma table interference anymore", type: .info)

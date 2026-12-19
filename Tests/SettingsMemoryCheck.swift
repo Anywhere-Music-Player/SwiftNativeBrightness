@@ -17,7 +17,7 @@ struct SettingsMemoryCheck {
     let defaults = UserDefaults(suiteName: suite)!
     let preferences = SettingsPreferences(defaults: defaults)
     let controller = SettingsSplitViewController(
-      preferences: preferences, legacyController: { _ in nil },
+      preferences: preferences, pageContent: { _ in AnyView(EmptyView()) },
       resetSettings: {}, quitApplication: {}
     )
     let window = SettingsWindow(content: controller, autosaveName: suite)

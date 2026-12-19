@@ -213,8 +213,8 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
   static func acquirePrivileges(firstAsk: Bool = false) {
     if !self.readPrivileges(prompt: true), !firstAsk {
       let alert = NSAlert()
-      alert.messageText = NSLocalizedString("Shortcuts not available", comment: "Shown in the alert dialog")
-      alert.informativeText = NSLocalizedString("You need to enable SwiftNativeBrightness in System Settings > Security and Privacy > Accessibility for the keyboard shortcuts to work", comment: "Shown in the alert dialog")
+      alert.messageText = String(localized: "Shortcuts not available", comment: "Shown in the alert dialog")
+      alert.informativeText = String(localized: "You need to enable SwiftNativeBrightness in System Settings > Security and Privacy > Accessibility for the keyboard shortcuts to work", comment: "Shown in the alert dialog")
       alert.runModal()
     }
   }

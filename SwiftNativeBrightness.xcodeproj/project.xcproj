@@ -54,7 +54,6 @@
         { "path": ".swiftlint.yml", "encoding": "utf8" },
         { "path": ".swift-version", "encoding": "utf8" },
         { "path": ".swiftformat", "encoding": "utf8" },
-        { "path": ".bartycrouch.toml", "encoding": "utf8" },
         { "path": "License.txt", "encoding": "utf8", "target-membership": [ "SwiftNativeBrightness/resources" ] },
         { "path": "README.md", "encoding": "utf8" },
       ],
@@ -129,103 +128,7 @@
           "kind": "group",
           "path": "UI",
           "children": [
-            {
-              "kind": "variant-group",
-              "name": "Localizable.strings",
-              "target-membership": [
-                "SwiftNativeBrightness/resources",
-              ],
-              "children": [
-                {
-                  "path": "en.lproj/Localizable.strings",
-                }, {
-                  "path": "hu.lproj/Localizable.strings",
-                }, {
-                  "path": "de.lproj/Localizable.strings",
-                }, {
-                  "path": "fr.lproj/Localizable.strings",
-                }, {
-                  "path": "it.lproj/Localizable.strings",
-                }, {
-                  "path": "ko.lproj/Localizable.strings",
-                }, {
-                  "path": "nl.lproj/Localizable.strings",
-                }, {
-                  "path": "tr.lproj/Localizable.strings",
-                }, {
-                  "path": "zh-Hans.lproj/Localizable.strings",
-                }, {
-                  "path": "zh-Hant-TW.lproj/Localizable.strings",
-                }, {
-                  "path": "es.lproj/Localizable.strings",
-                }, {
-                  "path": "pt-BR.lproj/Localizable.strings",
-                }, {
-                  "path": "cs.lproj/Localizable.strings",
-                }, {
-                  "path": "pl.lproj/Localizable.strings",
-                }, {
-                  "path": "ru.lproj/Localizable.strings",
-                }, {
-                  "path": "ja.lproj/Localizable.strings",
-                }, {
-                  "path": "pt-PT.lproj/Localizable.strings",
-                }, {
-                  "path": "hi.lproj/Localizable.strings",
-                }, {
-                  "path": "sk.lproj/Localizable.strings",
-                },
-              ],
-            }, {
-              "kind": "variant-group",
-              "name": "Main.storyboard",
-              "target-membership": [
-                "SwiftNativeBrightness/resources",
-              ],
-              "children": [
-                {
-                  "path": "Base.lproj/Main.storyboard",
-                }, {
-                  "path": "en.lproj/Main.strings",
-                }, {
-                  "path": "hu.lproj/Main.strings",
-                }, {
-                  "path": "de.lproj/Main.strings",
-                }, {
-                  "path": "fr.lproj/Main.strings",
-                }, {
-                  "path": "it.lproj/Main.strings",
-                }, {
-                  "path": "ko.lproj/Main.strings",
-                }, {
-                  "path": "nl.lproj/Main.strings",
-                }, {
-                  "path": "tr.lproj/Main.strings",
-                }, {
-                  "path": "zh-Hans.lproj/Main.strings",
-                }, {
-                  "path": "zh-Hant-TW.lproj/Main.strings",
-                }, {
-                  "path": "es.lproj/Main.strings",
-                }, {
-                  "path": "pt-BR.lproj/Main.strings",
-                }, {
-                  "path": "cs.lproj/Main.strings",
-                }, {
-                  "path": "pl.lproj/Main.strings",
-                }, {
-                  "path": "ru.lproj/Main.strings",
-                }, {
-                  "path": "ja.lproj/Main.strings",
-                }, {
-                  "path": "pt-PT.lproj/Main.strings",
-                }, {
-                  "path": "hi.lproj/Main.strings",
-                }, {
-                  "path": "sk.lproj/Main.strings",
-                },
-              ],
-            },
+            { "path": "Localizable.xcstrings", "target-membership": [ "SwiftNativeBrightness/resources" ] },
             { "path": "Crisp-LICENSE.txt", "target-membership": [ "SwiftNativeBrightness/resources" ] },
           ],
         }, {
@@ -236,17 +139,17 @@
               "kind": "group",
               "path": "Onboarding",
               "children": [
-                { "path": "OnboardingViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "OnboardingView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
               ],
             }, {
               "kind": "group",
               "path": "Preferences",
               "children": [
-                { "path": "KeyboardPrefsViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "KeyboardSettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
                 { "path": "VolumeLimiterSettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
-                { "path": "DisplaysPrefsViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
-                { "path": "DisplaysPrefsCellView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
-                { "path": "AboutPrefsViewController.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "DisplaysSettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "DisplaySettings.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
+                { "path": "AboutSettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
                 { "path": "SettingsPreferences.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
                 { "path": "SettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
                 { "path": "DiagnosticsSettingsView.swift", "target-membership": [ "SwiftNativeBrightness/compile-sources" ] },
@@ -347,6 +250,7 @@
         "PRODUCT_MODULE_NAME": "SwiftNativeBrightness",
         "PRODUCT_NAME": "SwiftNativeBrightness",
         "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_OBJC_BRIDGING_HEADER": "SwiftNativeBrightness/Support/Bridging-Header.h",
         "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
         "SWIFT_OPTIMIZATION_LEVEL[config=Release]": "-O",

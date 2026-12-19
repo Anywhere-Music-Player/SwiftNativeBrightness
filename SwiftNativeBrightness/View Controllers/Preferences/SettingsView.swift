@@ -9,12 +9,12 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 
   var title: String {
     switch self {
-    case .general: return NSLocalizedString("General", comment: "Settings sidebar")
-    case .appearance: return NSLocalizedString("Appearance", comment: "Settings sidebar")
-    case .keyboard: return NSLocalizedString("Keyboard", comment: "Settings sidebar")
-    case .displays: return NSLocalizedString("Displays", comment: "Settings sidebar")
-    case .diagnostics: return NSLocalizedString("Diagnostics", comment: "Settings sidebar")
-    case .about: return NSLocalizedString("About", comment: "Settings sidebar")
+    case .general: return String(localized: "General", comment: "Settings sidebar")
+    case .appearance: return String(localized: "Appearance", comment: "Settings sidebar")
+    case .keyboard: return String(localized: "Keyboard", comment: "Settings sidebar")
+    case .displays: return String(localized: "Displays", comment: "Settings sidebar")
+    case .diagnostics: return String(localized: "Diagnostics", comment: "Settings sidebar")
+    case .about: return String(localized: "About", comment: "Settings sidebar")
     }
   }
 
@@ -28,13 +28,24 @@ enum SettingsPage: String, CaseIterable, Identifiable {
     case .about: return "info.circle"
     }
   }
+
+  var iconColor: Color {
+    switch self {
+    case .general: return .gray
+    case .appearance: return .purple
+    case .keyboard: return .orange
+    case .displays: return .indigo
+    case .diagnostics: return .green
+    case .about: return .blue
+    }
+  }
 }
 
 /// Canvas uses the same native split-view container as the settings window.
 struct SettingsView: NSViewControllerRepresentable {
   let preferences: SettingsPreferences
   var initialPage: SettingsPage = .general
-  let legacyController: (SettingsPage) -> NSViewController?
+  let pageContent: (SettingsPage) -> AnyView
   let resetSettings: () -> Void
   let quitApplication: () -> Void
 
@@ -42,7 +53,7 @@ struct SettingsView: NSViewControllerRepresentable {
     SettingsSplitViewController(
       preferences: self.preferences,
       initialPage: self.initialPage,
-      legacyController: self.legacyController,
+      pageContent: self.pageContent,
       resetSettings: self.resetSettings,
       quitApplication: self.quitApplication
     )
@@ -257,64 +268,6 @@ private struct IndicatorStylePreview: View {
   }
 }
 
-/// Keep existing shortcut recorders and per-display controls in the responder chain
-/// while their settings pages are migrated.
-final class LegacySettingsContainer: NSViewController {
-  let content: NSViewController
-
-  init(content: NSViewController) {
-    self.content = content
-    super.init(nibName: nil, bundle: nil)
-  }
-
-  required init?(coder _: NSCoder) { nil }
-
-  override func loadView() {
-    let scrollView = NSScrollView()
-    scrollView.hasVerticalScroller = true
-    scrollView.hasHorizontalScroller = true
-    scrollView.autohidesScrollers = true
-    scrollView.drawsBackground = false
-    scrollView.automaticallyAdjustsContentInsets = false
-    let document = FlippedSettingsDocument()
-    document.translatesAutoresizingMaskIntoConstraints = false
-    scrollView.documentView = document
-    self.addChild(self.content)
-    let contentView = self.content.view
-    for constraint in contentView.constraints
-      where constraint.firstItem === contentView && constraint.secondItem == nil
-      && constraint.firstAttribute == .width
-    {
-      constraint.isActive = false
-    }
-    contentView.translatesAutoresizingMaskIntoConstraints = false
-    document.addSubview(contentView)
-    let preferredWidth = document.widthAnchor.constraint(equalTo: scrollView.contentView.widthAnchor)
-    // A legacy pane's fixed internal widths must never resize the enclosing window.
-    preferredWidth.priority = .fittingSizeCompression
-    NSLayoutConstraint.activate([
-      document.leadingAnchor.constraint(equalTo: scrollView.contentView.leadingAnchor),
-      document.topAnchor.constraint(equalTo: scrollView.contentView.topAnchor),
-      document.widthAnchor.constraint(greaterThanOrEqualToConstant: 730),
-      preferredWidth,
-      contentView.leadingAnchor.constraint(equalTo: document.leadingAnchor),
-      contentView.trailingAnchor.constraint(equalTo: document.trailingAnchor),
-      contentView.topAnchor.constraint(equalTo: document.topAnchor),
-      contentView.bottomAnchor.constraint(equalTo: document.bottomAnchor),
-    ])
-    self.view = scrollView
-  }
-
-  func detachContent() {
-    self.content.view.removeFromSuperview()
-    self.content.removeFromParent()
-  }
-}
-
-private final class FlippedSettingsDocument: NSView {
-  override var isFlipped: Bool { true }
-}
-
 #if DEBUG
   private func previewPreferences() -> SettingsPreferences {
     let defaults = UserDefaults(suiteName: "SwiftNativeBrightness.SettingsPreview.\(UUID().uuidString)")!
@@ -328,12 +281,12 @@ private final class FlippedSettingsDocument: NSView {
   }
 
   #Preview("General") {
-    SettingsView(preferences: previewPreferences(), legacyController: { _ in nil }, resetSettings: {}, quitApplication: {})
+    SettingsView(preferences: previewPreferences(), pageContent: { _ in AnyView(EmptyView()) }, resetSettings: {}, quitApplication: {})
       .frame(width: 960, height: 700)
   }
 
   #Preview("Appearance") {
-    SettingsView(preferences: previewPreferences(), initialPage: .appearance, legacyController: { _ in nil }, resetSettings: {}, quitApplication: {})
+    SettingsView(preferences: previewPreferences(), initialPage: .appearance, pageContent: { _ in AnyView(EmptyView()) }, resetSettings: {}, quitApplication: {})
       .frame(width: 960, height: 700)
   }
 #endif

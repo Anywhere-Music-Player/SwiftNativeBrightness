@@ -12,6 +12,10 @@ final class ModernSettingsWindowController: NSWindowController {
       defaults: prefs,
       afterChange: { key in
         switch key {
+        case .multiKeyboardBrightness, .multiKeyboardVolume, .disableAltBrightnessKeys, .useFineScaleBrightness, .useFineScaleVolume:
+          app.updateMediaKeyTap()
+        case .showAdvancedSettings:
+          break
         case .indicatorStyle:
           OSDUtils.dismissIndicator()
         case .allowZeroSwBrightness:
@@ -37,20 +41,18 @@ final class ModernSettingsWindowController: NSWindowController {
     self.preferences = preferences
     let root = SettingsSplitViewController(
       preferences: preferences,
-      legacyController: { page in
+      pageContent: { page in
         switch page {
-        case .keyboard: return keyboardPrefsVc
-        case .displays: return displaysPrefsVc
-        case .about: return aboutPrefsVc
-        default: return nil
+        case .keyboard: return AnyView(KeyboardSettingsView(preferences: preferences, limiter: app.volumeLimiter))
+        case .displays: return AnyView(DisplaysSettingsView(preferences: preferences))
+        case .about: return AnyView(AboutSettingsView())
+        default: return AnyView(EmptyView())
         }
       },
       resetSettings: {
         app.settingsReset()
         preferences.objectWillChange.send()
         preferences.refreshLoginStatus()
-        if keyboardPrefsVc?.isViewLoaded == true { keyboardPrefsVc?.populateSettings() }
-        if displaysPrefsVc?.isViewLoaded == true { displaysPrefsVc?.populateSettings() }
       },
       quitApplication: { NSApp.terminate(nil) }
     )

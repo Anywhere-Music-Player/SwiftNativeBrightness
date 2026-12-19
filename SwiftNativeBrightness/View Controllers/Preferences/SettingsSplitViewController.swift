@@ -19,9 +19,27 @@ private struct SettingsSidebar: View {
       get: { Optional(self.navigation.selection) },
       set: { if let page = $0 { self.navigation.selection = page } }
     )) { page in
-      Label(page.title, systemImage: page.symbol)
-        .padding(.vertical, 4)
-        .tag(page)
+      HStack(spacing: 8) {
+        Group {
+          if page == .displays {
+            Image(systemName: page.symbol)
+              .resizable()
+              .scaledToFit()
+              .frame(width: 14, height: 14)
+          } else {
+            Image(systemName: page.symbol)
+              .font(.system(size: 12, weight: .medium))
+          }
+        }
+        .symbolRenderingMode(.monochrome)
+        .foregroundStyle(.white)
+        .frame(width: 20, height: 20)
+        .background(page.iconColor.gradient, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+        .accessibilityHidden(true)
+        Text(page.title)
+      }
+      .padding(.vertical, 4)
+      .tag(page)
     }
     .listStyle(.sidebar)
   }
@@ -31,7 +49,7 @@ private struct SettingsSidebar: View {
 final class SettingsSplitViewController: NSSplitViewController, NSToolbarDelegate {
   let navigation: SettingsNavigation
   private let preferences: SettingsPreferences
-  private let legacyController: (SettingsPage) -> NSViewController?
+  private let pageContent: (SettingsPage) -> AnyView
   private let resetSettings: () -> Void
   private let quitApplication: () -> Void
   private let detail = SettingsDetailController()
@@ -43,13 +61,13 @@ final class SettingsSplitViewController: NSSplitViewController, NSToolbarDelegat
   init(
     preferences: SettingsPreferences,
     initialPage: SettingsPage = .general,
-    legacyController: @escaping (SettingsPage) -> NSViewController?,
+    pageContent: @escaping (SettingsPage) -> AnyView,
     resetSettings: @escaping () -> Void,
     quitApplication: @escaping () -> Void
   ) {
     self.preferences = preferences
     self.navigation = SettingsNavigation(selection: initialPage)
-    self.legacyController = legacyController
+    self.pageContent = pageContent
     self.resetSettings = resetSettings
     self.quitApplication = quitApplication
     super.init(nibName: nil, bundle: nil)
@@ -90,23 +108,8 @@ final class SettingsSplitViewController: NSSplitViewController, NSToolbarDelegat
       self.detail.show(self.host(AppearanceSettingsView(preferences: self.preferences, quitApplication: self.quitApplication)))
     case .diagnostics:
       self.detail.show(self.host(DiagnosticsSettingsView()))
-    case .keyboard, .about:
-      if let controller = self.legacyController(page) {
-        self.detail.show(LegacySettingsContainer(content: controller))
-      }
-    case .displays:
-      if let controller = self.legacyController(page) {
-        // This pane already owns a scrolling table and a fixed footer.
-        // Release only its old standalone-window size constraints.
-        _ = controller.view
-        for constraint in controller.view.constraints
-          where constraint.firstItem === controller.view && constraint.secondItem == nil
-          && (constraint.firstAttribute == .width || constraint.firstAttribute == .height)
-        {
-          constraint.isActive = false
-        }
-        self.detail.show(controller)
-      }
+    case .keyboard, .about, .displays:
+      self.detail.show(self.host(self.pageContent(page)))
     }
   }
 
@@ -171,7 +174,6 @@ private final class SettingsDetailController: NSViewController {
   func show(_ controller: NSViewController) {
     _ = self.view
     for child in self.children {
-      if let legacy = child as? LegacySettingsContainer { legacy.detachContent() }
       child.view.removeFromSuperview()
       child.removeFromParent()
     }
@@ -198,7 +200,7 @@ final class SettingsWindow: NSWindow {
       backing: .buffered,
       defer: false
     )
-    self.title = NSLocalizedString("Settings", comment: "Settings window title")
+    self.title = String(localized: "Settings", comment: "Settings window title")
     self.titleVisibility = .hidden
     self.toolbarStyle = .unified
     self.contentViewController = content

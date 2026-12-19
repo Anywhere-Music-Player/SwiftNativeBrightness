@@ -67,17 +67,11 @@ private struct InstantPressStyle: ButtonStyle {
 /// Shift, blue for True Tone), matching the native panel.
 private struct EffectCircleButton: View {
   let glyph: EffectGlyph
-  let label: String
+  let label: LocalizedStringKey
   let isOn: Bool
   var onFill: Color = .white
   var onIcon: Color = .black
   let action: () -> Void
-
-  /// Resolve the label key through NSLocalizedString; Text(String) does not
-  /// auto-localize unlike Text(LocalizedStringKey).
-  private var localizedLabel: String {
-    NSLocalizedString(self.label, comment: "")
-  }
 
   var body: some View {
     Button {
@@ -92,10 +86,10 @@ private struct EffectCircleButton: View {
           EffectGlyphView(glyph: self.glyph, color: self.isOn ? self.onIcon : .primary.opacity(0.85))
         }
         VStack(spacing: 1) {
-          Text(self.localizedLabel)
+          Text(self.label)
             .font(.system(size: 11, weight: .semibold))
             .foregroundColor(.primary)
-          Text(self.isOn ? "On" : "Off")
+          (self.isOn ? Text("On") : Text("Off"))
             .font(.system(size: 11))
             .foregroundColor(.secondary)
         }
@@ -103,8 +97,8 @@ private struct EffectCircleButton: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(InstantPressStyle())
-    .accessibilityLabel(Text(self.localizedLabel))
-    .accessibilityValue(Text(self.isOn ? "On" : "Off"))
+    .accessibilityLabel(Text(self.label))
+    .accessibilityValue(self.isOn ? Text("On") : Text("Off"))
     .accessibilityAddTraits(.isButton)
   }
 }

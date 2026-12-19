@@ -408,7 +408,7 @@ extension KeyboardShortcuts {
       super.init(frame: .zero)
       isEditable = false
       isSelectable = false
-      placeholderString = NSLocalizedString("Record", comment: "Shortcut recorder placeholder")
+      placeholderString = String(localized: "Record", comment: "Shortcut recorder placeholder")
       alignment = .center
       baseWritingDirection = .leftToRight // Keep modifier glyphs before digit and arrow keys in RTL.
       (cell as? NSSearchFieldCell)?.searchButtonCell = nil
@@ -525,7 +525,7 @@ extension KeyboardShortcuts {
       Self.activeRecorder = self
       self.idlePlaceholder = placeholderString
       self.isRecording = true
-      placeholderString = NSLocalizedString("Press Shortcut", comment: "Shortcut recorder prompt")
+      placeholderString = String(localized: "Press Shortcut", comment: "Shortcut recorder prompt")
       stringValue = ""
       self.showsCancelButton = KeyboardShortcuts.getShortcut(for: self.shortcutName) != nil
       KeyboardShortcuts.isPaused = true
@@ -586,7 +586,7 @@ extension KeyboardShortcuts {
 
       if let menuItem = shortcut.takenByMainMenu {
         self.endRecording()
-        NSAlert.showModal(for: window, title: String(format: NSLocalizedString("This keyboard shortcut is already used by the menu item \"%@\".", comment: "Shortcut conflict; menu item title"), menuItem.title))
+        NSAlert.showModal(for: window, title: String(format: String(localized: "This keyboard shortcut is already used by the menu item \"%@\".", comment: "Shortcut conflict; menu item title"), menuItem.title))
         if window.isKeyWindow {
           window.makeFirstResponder(self)
         }
@@ -595,7 +595,7 @@ extension KeyboardShortcuts {
 
       guard !shortcut.isTakenBySystem else {
         self.endRecording()
-        NSAlert.showModal(for: window, title: NSLocalizedString("This keyboard shortcut is used by the system.", comment: "Shortcut conflict"), message: NSLocalizedString("Keyboard shortcuts can be changed in system keyboard settings.", comment: "Shortcut conflict guidance"))
+        NSAlert.showModal(for: window, title: String(localized: "This keyboard shortcut is used by the system.", comment: "Shortcut conflict"), message: String(localized: "Keyboard shortcuts can be changed in system keyboard settings.", comment: "Shortcut conflict guidance"))
         if window.isKeyWindow {
           window.makeFirstResponder(self)
         }
