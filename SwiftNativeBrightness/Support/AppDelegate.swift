@@ -225,10 +225,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     self.updateMediaKeyTap()
   }
 
-  func checkPermissions(firstAsk: Bool = false) {
+  func checkPermissions() {
     let permissionsRequired: Bool = self.volumeLimiter.limitsCurrentOutput || [KeyboardVolume.media.rawValue, KeyboardVolume.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardVolume.rawValue)) || [KeyboardBrightness.media.rawValue, KeyboardBrightness.both.rawValue].contains(prefs.integer(forKey: PrefKey.keyboardBrightness.rawValue))
-    if !MediaKeyTapManager.readPrivileges(prompt: false), permissionsRequired {
-      MediaKeyTapManager.acquirePrivileges(firstAsk: firstAsk)
+    if permissionsRequired, !MediaKeyTapManager.readPrivileges(prompt: false) {
+      self.requestedLimiterAccess = true
+      MediaKeyTapManager.showShortcutPermissionAlert()
     }
   }
 

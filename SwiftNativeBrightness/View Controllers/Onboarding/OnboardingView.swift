@@ -56,7 +56,7 @@ struct OnboardingView: View {
               }
               Text("onboarding.permissionsHint").foregroundStyle(.secondary)
               HStack {
-                Button("onboarding.openSettings") { app.checkPermissions(firstAsk: true) }
+                Button("onboarding.openSettings") { MediaKeyTapManager.openAccessibilitySettings() }
                 if !self.needsPermission { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
               }
             }.padding(10)

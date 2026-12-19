@@ -7514,124 +7514,124 @@
         }
       }
     },
-    "You need to enable SwiftNativeBrightness in System Settings > Security and Privacy > Accessibility for the keyboard shortcuts to work": {
+    "permissions.shortcutsHint": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abyste mohli používat klávesové zkratky, jděte do Předvoleb systému > Zabezpečení a soukromí > Zpřístupnění a tam zaškrtněte SwiftNativeBrightness"
+            "value": "Pro klávesové zkratky povolte SwiftNativeBrightness v části Zpřístupnění. Pokud už je přístup povolen, odeberte aplikaci ze seznamu a znovu ji přidejte ze složky Aplikace."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du musst SwiftNativeBrightness in Systemeinstellungen > Sicherheit > Datenschutz > Bedienungshilfen aktivieren, damit die Kurzbefehle funktionieren."
+            "value": "Aktiviere SwiftNativeBrightness unter „Bedienungshilfen“, um Kurzbefehle zu verwenden. Ist der Zugriff bereits aktiviert, entferne die App aus der Liste und füge sie aus dem Ordner „Programme“ erneut hinzu."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You need to enable SwiftNativeBrightness in System Settings > Security and Privacy > Accessibility for the keyboard shortcuts to work"
+            "value": "Enable SwiftNativeBrightness in Accessibility to use keyboard shortcuts. If it’s already enabled, remove it from the list and add it again from Applications."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necesitas habilitar SwiftNativeBrightness en Preferencias del Sistema > Seguridad y privacidad > Accesibilidad para permitir los atajos de teclado"
+            "value": "Activa SwiftNativeBrightness en Accesibilidad para usar los atajos de teclado. Si ya está activada, elimínala de la lista y vuelve a añadirla desde Aplicaciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous devez activer SwiftNativeBrightness dans Préférences Système > Sécurité et confidentialité > Accessibilité pour que les raccourcis clavier fonctionnent"
+            "value": "Activez SwiftNativeBrightness dans Accessibilité pour utiliser les raccourcis clavier. Si l’accès est déjà activé, retirez l’app de la liste et ajoutez-la à nouveau depuis le dossier Applications."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपको सिस्टम प्राथमिकताओं> सुरक्षा और गोपनीयता> में SwiftNativeBrightness को सक्षम करने की आवश्यकता है कीबोर्ड शॉर्टकट के काम करने के लिए सुलभता"
+            "value": "कीबोर्ड शॉर्टकट इस्तेमाल करने के लिए ऐक्सेसिबिलिटी में SwiftNativeBrightness चालू करें। अगर यह पहले से चालू है, तो इसे सूची से हटाकर ऐप्लिकेशन फ़ोल्डर से दोबारा जोड़ें।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Engedélyeznie kell a SwiftNativeBrightnesst a Rendszerbeállítások > Biztonság és adatvédelem > Kisegítő lehetőségek alatt a gyorsbillentyűk használatához!"
+            "value": "A billentyűparancsok használatához engedélyezze a SwiftNativeBrightness appot a Kisegítő lehetőségekben. Ha már engedélyezte, távolítsa el a listáról, majd adja hozzá újra az Alkalmazások mappából."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Devi abilitare SwiftNativeBrightness nelle Preferenze di Sistema > Sicurezza e Privacy > Accessibilità affinchè le abbreviazioni da tastiera funzionino"
+            "value": "Abilita SwiftNativeBrightness in Accessibilità per usare le abbreviazioni da tastiera. Se è già abilitata, rimuovi l’app dall’elenco e aggiungila di nuovo dalla cartella Applicazioni."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーボードショートカットを機能させるには、システム環境設定 > セキュリティとプライバシー > アクセシビリティ で SwiftNativeBrightness を有効にする必要があります。"
+            "value": "キーボードショートカットを使うには、「アクセシビリティ」でSwiftNativeBrightnessを有効にしてください。すでに有効な場合は、リストから削除し、「アプリケーション」フォルダからもう一度追加してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "단축키가 동작하기 위해서는 시스템 환경설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 SwiftNativeBrightness을 활성화해야 합니다."
+            "value": "키보드 단축키를 사용하려면 손쉬운 사용에서 SwiftNativeBrightness를 허용하세요. 이미 허용된 경우 목록에서 앱을 제거한 다음 응용 프로그램 폴더에서 다시 추가하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "U moet SwiftNativeBrightness inschakelen in Systeemvoorkeuren > Beveiliging en Privacy > Privacy > Toegankelijkheid inschakelen, zodat de sneltoetsen werken."
+            "value": "Schakel SwiftNativeBrightness in onder Toegankelijkheid om sneltoetsen te gebruiken. Is de app al ingeschakeld? Verwijder de app dan uit de lijst en voeg deze opnieuw toe vanuit de map Apps."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aby skróty klawiaturowe działały, należy włączyć funkcję SwiftNativeBrightness w Preferencjach systemowych > Bezpieczeństwo i prywatność > Dostępność"
+            "value": "Aby używać skrótów klawiszowych, włącz SwiftNativeBrightness w ustawieniach dostępności. Jeśli aplikacja jest już włączona, usuń ją z listy i dodaj ponownie z folderu Aplikacje."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você precisa habilitar o SwiftNativeBrightness nas Preferências do Sistema > Segurança e privacidade > Acessibilidade para que os atalhos de teclado funcionem"
+            "value": "Ative o SwiftNativeBrightness em Acessibilidade para usar os atalhos de teclado. Se já estiver ativado, remova o app da lista e adicione-o novamente pela pasta Aplicativos."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precisas de habilitar o SwiftNativeBrightness nas Preferências do Sistema > Segurança e privacidade > Acessibilidade para que os atalhos de teclado funcionem"
+            "value": "Ative o SwiftNativeBrightness em Acessibilidade para usar os atalhos de teclado. Se já estiver ativo, remova-o da lista e volte a adicioná-lo a partir da pasta Aplicações."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вам необходимо включить SwiftNativeBrightness, перейдите в Системные настройки > Конфиденциальность и безопасность > Универсальный доступ, чтобы сочетания клавиш работали"
+            "value": "Чтобы использовать сочетания клавиш, включите SwiftNativeBrightness в разделе «Универсальный доступ». Если доступ уже включён, удалите приложение из списка и добавьте его заново из папки «Программы»."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pre fungovanie klávesových skratiek musíte zapnúť SwiftNativeBrightness v Systémové nastavenia > Súkromie a bezpečnosť > Prístupnosť"
+            "value": "Ak chcete používať klávesové skratky, povoľte SwiftNativeBrightness v časti Prístupnosť. Ak je prístup už povolený, odstráňte aplikáciu zo zoznamu a znova ju pridajte z priečinka Aplikácie."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwiftNativeBrightness klavye kısayollarını aktif hale getirmek için Sistem Tercihleri > Güvenlik ve Gizlilik > Erişebilirlik altından izin vermeniz gerekmektedir"
+            "value": "Klavye kestirmelerini kullanmak için Erişilebilirlik bölümünde SwiftNativeBrightness uygulamasına izin verin. İzin zaten açıksa uygulamayı listeden kaldırıp Uygulamalar klasöründen yeniden ekleyin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "您需要在「系统偏好设置」>「安全性与隐私」>「辅助功能」中启用SwiftNativeBrightness让键盘快捷键生效"
+            "value": "要使用键盘快捷键，请在“辅助功能”中启用 SwiftNativeBrightness。如果已启用，请将它从列表中移除，然后从“应用程序”文件夹重新添加。"
           }
         },
         "zh-Hant-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "您需要在「系統偏好設定」>「安全性與隱私權」>「輔助使用」中啟用SwiftNativeBrightness使鍵盤快捷鍵生效"
+            "value": "若要使用鍵盤快速鍵，請在「輔助使用」中啟用 SwiftNativeBrightness。若已啟用，請將它從列表中移除，再從「應用程式」檔案夾重新加入。"
           }
         }
       },
-      "comment": "Shown in the alert dialog"
+      "comment": "Accessibility permission alert"
     },
     "about.contributors": {
       "localizations": {
@@ -16684,119 +16684,119 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otevřít Předvolby systému…"
+            "value": "Otevřít nastavení…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Systemeinstellungen öffnen…"
+            "value": "Einstellungen öffnen…"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System Settings…"
+            "value": "Open Settings…"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir Preferencias del Sistema…"
+            "value": "Abrir ajustes…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir les Préférences Système…"
+            "value": "Ouvrir les réglages…"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सिस्टम वरीयताएँ खोलें…"
+            "value": "सेटिंग्ज़ खोलें…"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rendszerbeállítások megnyitása…"
+            "value": "Beállítások megnyitása…"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System Settings…"
+            "value": "Apri Impostazioni…"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "システム環境設定を開く…"
+            "value": "設定を開く…"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시스템 환경설정 열기…"
+            "value": "설정 열기…"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System Settings…"
+            "value": "Open instellingen…"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System Settings…"
+            "value": "Otwórz ustawienia…"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open System Settings…"
+            "value": "Abrir Ajustes…"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir as Preferências de Sistema…"
+            "value": "Abrir definições…"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть Системные настройки…"
+            "value": "Открыть настройки…"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otvoriť Systémové nastavenia..."
+            "value": "Otvoriť nastavenia…"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sistem Tercihlerini Aç…"
+            "value": "Ayarları Aç…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开系统偏好设置"
+            "value": "打开设置…"
           }
         },
         "zh-Hant-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "打開系統偏好設定…"
+            "value": "打開設定…"
           }
         }
       },
-      "comment": "Onboarding view"
+      "comment": "Open Accessibility settings from the alert or onboarding"
     },
     "onboarding.permissions": {
       "localizations": {

@@ -210,17 +210,30 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
     return true
   }
 
-  static func acquirePrivileges(firstAsk: Bool = false) {
-    if !self.readPrivileges(prompt: true), !firstAsk {
-      let alert = NSAlert()
-      alert.messageText = String(localized: "Shortcuts not available", comment: "Shown in the alert dialog")
-      alert.informativeText = String(localized: "You need to enable SwiftNativeBrightness in System Settings > Security and Privacy > Accessibility for the keyboard shortcuts to work", comment: "Shown in the alert dialog")
-      alert.runModal()
+  static func showShortcutPermissionAlert() {
+    let alert = NSAlert()
+    alert.messageText = String(localized: "Shortcuts not available", comment: "Shown in the alert dialog")
+    alert.informativeText = String(localized: "permissions.shortcutsHint")
+    alert.addButton(withTitle: String(localized: "onboarding.openSettings"))
+    alert.addButton(withTitle: "OK").keyEquivalent = "\u{1B}"
+    if alert.runModal() == .alertFirstButtonReturn {
+      self.openAccessibilitySettings()
     }
   }
 
+  static func openAccessibilitySettings() {
+    // Register the app on first use. macOS may suppress subsequent prompts.
+    _ = self.readPrivileges(prompt: true)
+    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"),
+       NSWorkspace.shared.open(url)
+    {
+      return
+    }
+    NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Applications/System Settings.app"))
+  }
+
   static func readPrivileges(prompt: Bool) -> Bool {
-    let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeRetainedValue() as NSString: prompt]
+    let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as NSString: prompt]
     let status = AXIsProcessTrustedWithOptions(options)
     os_log("Reading Accessibility privileges - Current access status %{public}@", type: .info, String(status))
     return status
